@@ -10,7 +10,7 @@ con tabla de símbolos e intérprete que ejecuta la misión sobre un dron simula
 
 - **Materia:** Programación de Sistemas de Base 2
 - **Institución:** Universidad Autónoma de Tamaulipas — Facultad de Ingeniería Tampico
-- **Semestre:** 2026-2
+- **Semestre:** 2026-3
 - **Profesor:** Muñoz Quintero Dante Adolfo
 
 **Repositorio:** https://github.com/ManuelAlvi25/Programacion-de-sistemas-de-base-ll-Torres-Alvineda-Grupo-M/tree/main/Producto-Integrador
