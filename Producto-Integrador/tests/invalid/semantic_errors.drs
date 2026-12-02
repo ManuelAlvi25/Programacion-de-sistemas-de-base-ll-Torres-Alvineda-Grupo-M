@@ -1,0 +1,29 @@
+// semantic_errors.drs - Errores semánticos de declaración, alcance y llamadas
+// ESPERA: SEMANTICO
+// - Variable 'y' no declarada
+// - La función 'multiplicar' espera 2 argumento(s), se recibieron 1
+// - No se puede asignar un valor a la función 'multiplicar'
+// - La variable 'x' ya fue declarada en este alcance
+// - Función 'dividir' no declarada
+// - No se puede asignar al sensor 'nivel_bateria': es de solo lectura
+// - 'retornar' solo puede usarse dentro de una función
+// - El comando 'mover' necesita una dirección
+// - La función 'saludar' es vacio: no retorna un valor
+
+funcion entero multiplicar(entero a, entero b) {
+    retornar a * b;
+}
+
+funcion vacio saludar() {
+    imprimir("hola");
+}
+
+entero x = y + 5;                  // 'y' no declarada
+entero r = multiplicar(10);        // faltan argumentos
+multiplicar = 3;                   // asignación a función
+entero x = 2;                      // redeclaración en el mismo alcance
+entero z = dividir(4, 2);          // función inexistente
+nivel_bateria = 100;               // los sensores son de solo lectura
+retornar 1;                        // retornar fuera de una función
+mover 10;                          // falta la dirección
+entero s = saludar();              // una función vacio no da valor

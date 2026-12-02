@@ -1,0 +1,982 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>DroneScript — Entregable final</title><style>
+@page { size: letter; margin: 1.8cm 1.7cm 1.7cm 1.7cm;
+  @top-left { content: "DroneScript · Compilador Completo"; font: 600 8.5pt 'Segoe UI', sans-serif; color: #e8590c; }
+  @top-right { content: "Programación de Sistemas de Base 2 · UAT · 2026-2"; font: 8.5pt 'Segoe UI', sans-serif; color: #7c8794; }
+  @bottom-left { content: "Torres · Turrubiates · Vega"; font: 8.5pt 'Segoe UI', sans-serif; color: #7c8794; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 600 8.5pt 'Segoe UI', sans-serif; color: #2b2f36; }
+}
+@page cover { margin: 0; @top-left { content: none } @top-right { content: none }
+  @bottom-left { content: none } @bottom-right { content: none } }
+:root { --ink:#2b2f36; --muted:#5f6875; --accent:#e8590c; --accent-soft:#fff1e6; --sand:#faf7f2;
+        --line:#e7dfd4; --amber:#d39b0a; --ok:#2f855a; --err:#c0392b; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Segoe UI', 'Calibri', Arial, sans-serif; font-size: 10.2pt; line-height: 1.5;
+       color: var(--ink); margin: 0; background: #fff; }
+p { margin: 0 0 9px; text-align: justify; }
+strong { color: #1d2026; }
+code, .mono { font-family: 'Cascadia Mono', 'Consolas', monospace; font-size: 9pt; }
+p code, li code, td code { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; color: #8a3b0a; }
+
+/* ----------------------------- portada ----------------------------- */
+.cover { page: cover; height: 27.8cm; position: relative; overflow: hidden; background: #fff; }
+.cover .band { background: var(--ink); color: #fff; padding: 1.6cm 2cm 1.3cm; position: relative; }
+.cover .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: repeating-linear-gradient(135deg, var(--accent) 0 18px, #f59f00 18px 36px); }
+.cover .uni { font-size: 15pt; font-weight: 700; letter-spacing: 1.5px; }
+.cover .fac { font-size: 10.5pt; color: #f4c7a8; margin-top: 4px; }
+.cover .drone-icon { position: absolute; right: 1.6cm; top: 1.1cm; width: 3.6cm; color: #ffffff; opacity: .95; }
+.cover .main { padding: 2.2cm 2cm 0; }
+.cover .kicker { font-size: 10pt; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; }
+.cover h1 { font-size: 50pt; line-height: 1; margin: 10px 0 6px; letter-spacing: -1.5px; color: var(--ink); }
+.cover .subtitle { font-size: 17pt; color: var(--muted); font-weight: 300; margin-bottom: 4px; }
+.cover .project { font-size: 11pt; color: var(--ink); margin-top: 14px; padding-left: 12px; border-left: 4px solid var(--accent); }
+.cover .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 1.1cm 0 0; border-top: 1px solid var(--line); }
+.cover .meta div { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 10pt; }
+.cover .meta div:nth-child(odd) { padding-right: 18px; }
+.cover .meta b { display: block; font-size: 7.5pt; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+.cover .team-title { margin: 1cm 0 10px; font-size: 8pt; letter-spacing: 2.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.cover .team { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cover .member { display: flex; align-items: center; gap: 14px; background: var(--sand); border-radius: 10px; padding: 10px 14px; }
+.cover .avatar { width: 40px; height: 40px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; font-size: 11pt; }
+.cover .member:nth-child(2) .avatar { background: var(--accent); }
+.cover .member:nth-child(3) .avatar { background: var(--amber); }
+.cover .member .name { font-weight: 600; font-size: 11pt; }
+.cover .member .role { font-size: 9pt; color: var(--muted); }
+.cover .member .id { margin-left: auto; font-family: 'Cascadia Mono', Consolas, monospace; font-size: 9pt; color: var(--muted); }
+.cover .foot { position: absolute; bottom: 1.2cm; left: 2cm; right: 2cm; display: flex; justify-content: space-between;
+  font-size: 8.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+
+/* ----------------------------- índice ----------------------------- */
+.toc h2 { margin-top: 0; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; }
+.toc li.l1 { font-weight: 600; font-size: 11.5pt; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.toc li.l2 { padding-left: 34px; color: var(--muted); font-size: 10pt; }
+.toc .num { color: var(--accent); font-weight: 700; min-width: 26px; }
+.toc .dots { flex: 1; border-bottom: 1px dotted #c9bba8; transform: translateY(-4px); }
+.toc .pg { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 9.5pt; color: var(--ink); }
+
+/* ----------------------------- títulos ----------------------------- */
+section.chapter { break-before: auto; }
+section.toc, section.toc + section.chapter { break-before: page; }
+section.chapter > h2:first-child { margin-top: 24px; }
+section.toc > h2:first-child, section.toc + section.chapter > h2:first-child { margin-top: 0; }
+h2 { font-size: 21pt; margin: 0 0 16px; display: flex; align-items: center; gap: 14px; color: var(--ink); letter-spacing: -.3px; }
+h2 .n { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 46px; border-radius: 12px;
+        background: var(--accent); color: #fff; font-size: 17pt; }
+h3 { font-size: 13.5pt; margin: 20px 0 8px; color: var(--ink); padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
+h3 .n { color: var(--accent); margin-right: 6px; }
+h4 { font-size: 11pt; margin: 14px 0 6px; color: #7a4b00; }
+h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+figure.code:not(.long), figure.term:not(.long), .diagram { break-inside: avoid; }
+figure.code.grammar pre { column-count: 2; column-gap: 22px; column-rule: 1px solid #e7dfd4; font-size: 7.6pt; }
+
+ul.list { margin: 4px 0 10px; padding-left: 0; list-style: none; }
+ul.list li { position: relative; padding-left: 20px; margin: 4px 0; }
+ul.list li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+ol.goals { counter-reset: g; list-style: none; padding: 0; margin: 6px 0; }
+ol.goals li { counter-increment: g; position: relative; padding: 8px 10px 8px 46px; margin: 6px 0; background: var(--sand); border-radius: 8px; }
+ol.goals li::before { content: counter(g); position: absolute; left: 10px; top: 7px; width: 26px; height: 26px; border-radius: 7px;
+  background: var(--ink); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 10pt; }
+
+/* ----------------------------- tablas ----------------------------- */
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.6pt; break-inside: auto; }
+thead th { background: var(--ink); color: #fff; text-align: left; padding: 7px 9px; font-weight: 600; font-size: 9pt; }
+thead th:first-child { border-top-left-radius: 6px; } thead th:last-child { border-top-right-radius: 6px; }
+tbody td { padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fcfaf7; }
+tr { break-inside: avoid; }
+table.compact { font-size: 8.8pt; } table.compact td { padding: 4px 8px; }
+.ok { color: var(--ok); font-weight: 700; } .err { color: var(--err); font-weight: 700; }
+
+/* ------------------------------ código ------------------------------ */
+figure { margin: 10px 0 14px; }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 5px; text-align: center; font-style: italic; }
+figure.code { background: var(--sand); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; }
+figure.code .code-file { font: 600 8pt 'Cascadia Mono', Consolas, monospace; color: #8a3b0a; padding: 6px 12px 0; }
+figure.code pre, figure.term pre { margin: 0; padding: 9px 12px 10px; font-family: 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 7.9pt; line-height: 1.42; white-space: pre-wrap; word-break: break-word; }
+figure.code figcaption { background: #fff; margin: 0; padding: 5px 0 0; }
+figure.code.py pre { font-size: 7.7pt; }
+.code .k { color: #b3400a; font-weight: 600; } .code .t { color: #7b3fb3; font-weight: 600; } .code .d { color: #0b6e99; font-weight: 600; }
+.code .s { color: #2f7d32; } .code .n { color: #9a5b00; } .code .c { color: #8c8577; font-style: italic; } .code .f { color: #0b6e99; font-weight: 600; }
+figure.term { border: 1px solid #c9c9c9; border-radius: 4px; background: #ffffff; color: #000000; }
+figure.term .term-cmd { font-size: 8.6pt; color: var(--muted); padding: 5px 12px 0; }
+figure.term .term-cmd code { background: none; border: none; padding: 0; color: #000000; }
+figure.term figcaption { margin: 0; padding: 5px 0 6px; border-top: 1px solid #e5e5e5; }
+
+/* ----------------------------- callouts ----------------------------- */
+.callout { border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; font-size: 10pt; break-inside: avoid; }
+.callout.info { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.callout.note { background: #fef6dc; border-left: 4px solid var(--amber); }
+.callout.ok { background: #eaf6ef; border-left: 4px solid var(--ok); }
+.diagram { text-align: center; margin: 10px 0 4px; break-inside: avoid; }
+.diagram svg { max-width: 100%; height: auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 8px 0 12px; }
+.checks div { background: #eaf6ef; border-radius: 6px; padding: 6px 10px; font-size: 9.6pt; }
+.checks div::before { content: "✔ "; color: var(--ok); font-weight: 700; }
+.member-c { display: grid; grid-template-columns: 46px 1fr; gap: 12px; margin: 12px 0; break-inside: avoid; }
+.member-c .avatar { width: 46px; height: 46px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; }
+.member-c:nth-of-type(2) .avatar { background: var(--accent); } .member-c:nth-of-type(3) .avatar { background: var(--amber); }
+.member-c .who { font-weight: 700; } .member-c .role { font-size: 9pt; color: var(--muted); margin-bottom: 4px; }
+.refs p { padding-left: 34px; text-indent: -34px; text-align: left; }
+.endnote { margin-top: 1.4cm; text-align: center; color: var(--muted); font-size: 9pt; border-top: 1px solid var(--line); padding-top: 10px; }
+.avoid { break-inside: avoid; }
+</style></head><body>
+<section class="cover">
+  <div class="band">
+    <div class="uni">UNIVERSIDAD AUTÓNOMA DE TAMAULIPAS</div>
+    <div class="fac">Facultad de Ingeniería Tampico · Programación de Sistemas de Base 2</div>
+    <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" class="drone-icon">
+  <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+    <line x1="62" y1="62" x2="158" y2="158"/><line x1="158" y1="62" x2="62" y2="158"/>
+    <circle cx="48" cy="48" r="30"/><circle cx="172" cy="48" r="30"/>
+    <circle cx="48" cy="172" r="30"/><circle cx="172" cy="172" r="30"/>
+  </g>
+  <g fill="currentColor"><rect x="84" y="84" width="52" height="52" rx="14"/>
+    <circle cx="48" cy="48" r="7"/><circle cx="172" cy="48" r="7"/><circle cx="48" cy="172" r="7"/><circle cx="172" cy="172" r="7"/></g>
+  <circle cx="110" cy="110" r="9" fill="#e8590c"/>
+</svg>
+  </div>
+  <div class="main">
+    <div class="kicker">Proyecto Integrador Semestral</div>
+    <h1>DroneScript</h1>
+    <div class="subtitle">Compilador Completo: Parser, Análisis Semántico e Intérprete</div>
+    <div class="project">Continuación del analizador léxico (2026-1): pipeline completo
+      <b>Lexer → Parser → Semántico → Intérprete</b> para un lenguaje de control de drones.</div>
+    <div class="meta">
+      <div><b>Semestre</b>2026-2</div><div><b>Materia</b>Programación de Sistemas de Base 2</div>
+      <div><b>Institución</b>Universidad Autónoma de Tamaulipas</div><div><b>Fecha</b>Diciembre 2026</div>
+      <div><b>Profesor</b>Muñoz Quintero Dante Adolfo</div><div><b>Repositorio</b><span class="mono" style="font-size:7.4pt;word-break:break-all">github.com/ManuelAlvi25/Programacion-de-sistemas-de-base-ll-Torres-Alvineda-Grupo-M/tree/main/Producto-Integrador</span></div>
+    </div>
+    <div class="team-title">Integrantes del equipo</div>
+    <div class="team"><div class="member"><div class="avatar">MT</div><div><div class="name">Torres Alvineda Manuel de Jesús</div><div class="role">Parser, AST e integración</div></div><div class="id">2223330201</div></div><div class="member"><div class="avatar">GT</div><div><div class="name">Turrubiates Mejía Gilberto</div><div class="role">Análisis semántico y tabla de símbolos</div></div><div class="id">2223330202</div></div><div class="member"><div class="avatar">AV</div><div><div class="name">Vega Anguiano Alexa Fernanda</div><div class="role">Intérprete, simulador y pruebas</div></div><div class="id">2173330004</div></div></div>
+  </div>
+  <div class="foot"><span>Entregable final · Demostración funcional</span><span>Torres · Turrubiates · Vega</span></div>
+</section>
+
+<section class="chapter toc">
+  <h2><span class="n">≡</span>Tabla de Contenido</h2>
+  <ol><li class="l1"><span class="num">1</span><span>Introducción</span><span class="dots"></span><span class="pg">3</span></li><li class="l1"><span class="num">2</span><span>Objetivos</span><span class="dots"></span><span class="pg">3</span></li><li class="l1"><span class="num">3</span><span>Especificación del Lenguaje</span><span class="dots"></span><span class="pg">4</span></li><li class="l2"><span class="num">3.1</span><span>Categorías de token</span><span class="dots"></span><span class="pg">4</span></li><li class="l2"><span class="num">3.2</span><span>Tipos de datos y operadores</span><span class="dots"></span><span class="pg">5</span></li><li class="l2"><span class="num">3.3</span><span>Gramática EBNF</span><span class="dots"></span><span class="pg">6</span></li><li class="l2"><span class="num">3.4</span><span>Construcciones del lenguaje</span><span class="dots"></span><span class="pg">7</span></li><li class="l2"><span class="num">3.5</span><span>Comandos y sensores del dron</span><span class="dots"></span><span class="pg">8</span></li><li class="l1"><span class="num">4</span><span>Arquitectura del Compilador</span><span class="dots"></span><span class="pg">9</span></li><li class="l1"><span class="num">5</span><span>Implementación</span><span class="dots"></span><span class="pg">10</span></li><li class="l2"><span class="num">5.1</span><span>Parser y construcción del AST</span><span class="dots"></span><span class="pg">10</span></li><li class="l2"><span class="num">5.2</span><span>Análisis semántico y tabla de símbolos</span><span class="dots"></span><span class="pg">12</span></li><li class="l2"><span class="num">5.3</span><span>Intérprete</span><span class="dots"></span><span class="pg">13</span></li><li class="l2"><span class="num">5.4</span><span>Manejo unificado de errores</span><span class="dots"></span><span class="pg">14</span></li><li class="l1"><span class="num">6</span><span>Demostración Funcional</span><span class="dots"></span><span class="pg">15</span></li><li class="l2"><span class="num">6.1</span><span>Ejecución con programa válido complejo</span><span class="dots"></span><span class="pg">15</span></li><li class="l2"><span class="num">6.2</span><span>Errores sintácticos detectados</span><span class="dots"></span><span class="pg">17</span></li><li class="l2"><span class="num">6.3</span><span>Errores semánticos</span><span class="dots"></span><span class="pg">18</span></li><li class="l2"><span class="num">6.4</span><span>Errores de tipo</span><span class="dots"></span><span class="pg">19</span></li><li class="l2"><span class="num">6.5</span><span>Errores en tiempo de ejecución</span><span class="dots"></span><span class="pg">20</span></li><li class="l2"><span class="num">6.6</span><span>Salida generada y suite de pruebas</span><span class="dots"></span><span class="pg">22</span></li><li class="l1"><span class="num">7</span><span>Conclusiones</span><span class="dots"></span><span class="pg">23</span></li><li class="l1"><span class="num">8</span><span>Referencias</span><span class="dots"></span><span class="pg">24</span></li></ol>
+</section>
+
+<section class="chapter">
+  <h2><span style="font-size:1px;color:#fff">@@s1@@</span><span class="n">1</span>Introducción</h2>
+  <p>En el semestre 2026-1 el equipo construyó <strong>DroneScript Lexer</strong>, un analizador léxico escrito desde cero en
+  Python para un lenguaje orientado al control de drones, con 127 palabras reservadas organizadas en 14 categorías
+  semánticas, manejo de errores con línea y columna y salidas en tabla, JSON y texto simple.</p>
+  <p>Este semestre completamos el compilador agregando las fases restantes, de modo que un programa <code>.drs</code> ya no
+  solo se convierte en tokens: se valida su estructura, se comprueba su significado y se <strong>ejecuta</strong>.
+  El resultado observable de un programa DroneScript es la misión de vuelo, que se ejecuta sobre un dron simulado
+  (posición, altura, rumbo y batería).</p>
+  <ul class="list">
+    <li><strong>Parser descendente recursivo LL(1)</strong>: valida la gramática EBNF de DroneScript y construye un
+    Árbol de Sintaxis Abstracta (AST). Detecta errores con línea y columna y se recupera en modo pánico.</li>
+    <li><strong>Análisis semántico</strong>: tabla de símbolos con alcances global, de función y de bloque; verificación de
+    tipos estáticos (<code>entero</code>, <code>decimal</code>, <code>texto</code>, <code>booleano</code>), de llamadas a
+    funciones y de los comandos del dron. Produce un AST anotado con tipos.</li>
+    <li><strong>Intérprete directo</strong>: recorre el AST anotado (patrón Visitor), con funciones, recursión, variables
+    locales y globales, y un simulador de dron determinista.</li>
+    <li><strong>Manejo unificado de errores</strong>: las cuatro fases reportan con el mismo formato
+    <code>[FASE] Línea L, Columna C: mensaje</code> y señalan la posición en el código.</li>
+  </ul>
+  <div class="callout info"><strong>Resultado:</strong> un compilador educativo completo capaz de analizar, validar y ejecutar programas DroneScript reales, integrado en un pipeline estable, sin dependencias externas y verificado con una suite de <strong>25 pruebas automáticas (25/25 aprobadas)</strong>.</div>
+  <h3>Dominio del lenguaje</h3>
+  <p>DroneScript abstrae las operaciones de un dron en un vocabulario en español: control de vuelo (<code>despegar</code>,
+  <code>aterrizar</code>), movimiento (<code>mover norte 10</code>, <code>rotar 90</code>), navegación (<code>ir_a(x, y)</code>),
+  cámara (<code>tomar_foto</code>) y lectura de sensores (<code>nivel_bateria</code>, <code>sensor_distancia</code>,
+  <code>detectar_obstaculo</code>). En la fase 2 estos elementos dejaron de ser solo tokens y se convirtieron en
+  <strong>sentencias y expresiones con tipo</strong>, validadas por el analizador semántico y ejecutadas por el intérprete.</p>
+
+  <h2 style="margin-top:28px"><span style="font-size:1px;color:#fff">@@s2@@</span><span class="n">2</span>Objetivos</h2>
+  <h3>Objetivo General</h3>
+  <p>Completar el traductor DroneScript implementando un analizador sintáctico, un análisis semántico y un intérprete,
+  integrando las fases anteriores en un pipeline unificado y funcional que analice, valide y ejecute programas escritos
+  en DroneScript.</p>
+  <h3>Objetivos Específicos</h3>
+  <ol class="goals">
+    <li>Implementar un parser descendente recursivo (LL(1)) que valide la gramática EBNF de DroneScript.</li>
+    <li>Construir un AST con nodos para declaraciones, sentencias, expresiones y comandos del dron.</li>
+    <li>Implementar una tabla de símbolos con análisis de alcance (global, función y bloque).</li>
+    <li>Validar tipos (<code>entero</code>, <code>decimal</code>, <code>texto</code>, <code>booleano</code>), llamadas a
+    funciones (parámetros y tipo de retorno) e identificadores no declarados.</li>
+    <li>Ejecutar programas DroneScript mediante un intérprete directo del AST con un dron simulado.</li>
+    <li>Detectar y reportar errores con ubicación precisa (línea y columna) en todas las fases del pipeline.</li>
+    <li>Probar con 5+ programas válidos y 4+ programas con errores intencionados en cada fase.</li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <h2><span style="font-size:1px;color:#fff">@@s3@@</span><span class="n">3</span>Especificación del Lenguaje</h2>
+  <h3><span style="font-size:1px;color:#fff">@@s3_1@@</span><span class="n">3.1</span>Categorías de Token</h3>
+  <p>El lexer del semestre anterior se conserva. Solo se agregaron las palabras reservadas de funciones
+  (<code>funcion</code>, <code>retornar</code>, <code>imprimir</code>, <code>vacio</code>) para un total de
+  <strong>131 palabras reservadas</strong>, y se corrigieron dos defectos encontrados al integrarlo con el parser:
+  los operadores <code>&amp;&amp;</code> y <code>||</code> no se reconocían y las secuencias de escape perdían la barra invertida.</p>
+  <table class=""><thead><tr><th>Categoría</th><th>Ejemplos</th><th>Descripción</th></tr></thead><tbody><tr><td><code>KEYWORD (dominio)</code></td><td>despegar, mover, norte, gps, lidar, tomar_foto, bateria…</td><td>109 palabras de 12 categorías del dron</td></tr><tr><td><code>KEYWORD (control)</code></td><td>si, sino, mientras, repetir, veces, para, desde, hasta</td><td>12 palabras de control de flujo</td></tr><tr><td><code>KEYWORD (tipos)</code></td><td>entero, decimal, texto, booleano, verdadero, falso</td><td>6 palabras de tipos y literales lógicos</td></tr><tr><td><code>KEYWORD (funciones)</code></td><td>funcion, retornar, imprimir, vacio</td><td>4 palabras nuevas en la fase 2</td></tr><tr><td><code>IDENTIFIER</code></td><td>x, distancia_total, _sensor1</td><td>Nombres de variables, parámetros y funciones</td></tr><tr><td><code>NUMBER</code></td><td>0, 42, 1024</td><td>Literales enteros</td></tr><tr><td><code>FLOAT</code></td><td>3.14, 0.5, 20.0</td><td>Literales decimales</td></tr><tr><td><code>STRING</code></td><td>"hola", "zona\tA"</td><td>Cadenas con escapes \n \t \" \\</td></tr><tr><td><code>OPERATOR</code></td><td>+ - * / %  &lt; &gt; &lt;= &gt;= == !=  &amp;&amp; || !  =</td><td>Aritméticos, comparación, lógicos y asignación</td></tr><tr><td><code>DELIMITER</code></td><td>( ) { } [ ] ; , :</td><td>Agrupación, bloques y separadores</td></tr></tbody></table>
+  <p>Los comentarios <code>// …</code> y <code>/* … */</code> y los espacios en blanco se descartan en el análisis léxico.</p>
+
+  <h3><span style="font-size:1px;color:#fff">@@s3_2@@</span><span class="n">3.2</span>Tipos de Datos y Operadores</h3>
+  <p>DroneScript tiene tipado <strong>estático y explícito</strong>: toda variable se declara con su tipo y el analizador
+  semántico conoce el tipo de cada expresión antes de ejecutar el programa.</p>
+  <table class=""><thead><tr><th>Tipo</th><th>Literales</th><th>Reglas</th></tr></thead><tbody><tr><td><code>entero</code></td><td><code>42</code>, <code>-7</code></td><td>Entero con signo. <code>entero / entero</code> trunca hacia cero.</td></tr><tr><td><code>decimal</code></td><td><code>3.5</code>, <code>20.0</code></td><td>Punto flotante. Acepta enteros (promoción implícita).</td></tr><tr><td><code>texto</code></td><td><code>"zona A"</code></td><td>Cadena. <code>+</code> concatena dos textos.</td></tr><tr><td><code>booleano</code></td><td><code>verdadero</code>, <code>falso</code></td><td>Resultado de comparaciones; requerido en condiciones.</td></tr><tr><td><code>vacio</code></td><td>—</td><td>Solo como tipo de retorno: la función no produce valor.</td></tr></tbody></table>
+  <h4>Precedencia de operadores</h4>
+  <table class="compact"><thead><tr><th>Nivel</th><th>Operadores</th><th>Significado</th><th>Resultado</th></tr></thead><tbody><tr><td>1 (menor)</td><td><code>||</code></td><td>O lógico</td><td>booleano</td></tr><tr><td>2</td><td><code>&amp;&amp;</code></td><td>Y lógico</td><td>booleano</td></tr><tr><td>3</td><td><code>==  !=</code></td><td>Igualdad</td><td>booleano</td></tr><tr><td>4</td><td><code>&lt;  &gt;  &lt;=  &gt;=</code></td><td>Comparación</td><td>booleano</td></tr><tr><td>5</td><td><code>+  -</code></td><td>Suma, resta, concatenación de texto</td><td>numérico / texto</td></tr><tr><td>6</td><td><code>*  /  %</code></td><td>Producto, división, módulo</td><td>numérico</td></tr><tr><td>7 (mayor)</td><td><code>!  -</code> (unarios)</td><td>Negación lógica y aritmética</td><td>booleano / numérico</td></tr></tbody></table>
+  <p>Todos los operadores binarios son asociativos a la izquierda; <code>&amp;&amp;</code> y <code>||</code> se evalúan en
+  cortocircuito.</p>
+
+  <h3><span style="font-size:1px;color:#fff">@@s3_3@@</span><span class="n">3.3</span>Gramática EBNF</h3>
+  <p>Gramática sintáctica completa, tomada de <code>grammar/DroneScript.g4</code>. Cada regla corresponde a un método
+  <code>parse_*</code> del parser.</p>
+  <figure class="code txt  long"><div class="code-file">grammar/DroneScript.g4</div><pre>programa        : declaracion* EOF ;
+declaracion     : funcDecl | sentencia ;
+
+funcDecl        : 'funcion' tipoRetorno? IDENTIFIER '(' params? ')' bloque ;
+tipoRetorno     : tipo | 'vacio' ;
+params          : param (',' param)* ;
+param           : tipo IDENTIFIER ;
+tipo            : 'entero' | 'decimal' | 'texto' | 'booleano' ;
+bloque          : '{' sentencia* '}' ;
+
+sentencia       : varDecl
+                | asignacion
+                | siStmt
+                | mientrasStmt
+                | repetirStmt
+                | paraStmt
+                | retornarStmt
+                | imprimirStmt
+                | comandoDron
+                | exprStmt
+                ;
+
+varDecl         : tipo IDENTIFIER ('=' expr)? ';' ;
+asignacion      : (IDENTIFIER | sensor) '=' expr ';' ;   // asignar a un sensor es error semántico
+siStmt          : 'si' expr bloque ('sino' (siStmt | bloque))? ;
+mientrasStmt    : 'mientras' expr bloque ;
+repetirStmt     : 'repetir' expr 'veces' bloque ;
+paraStmt        : 'para' IDENTIFIER 'desde' expr 'hasta' expr bloque ;
+retornarStmt    : 'retornar' expr? ';' ;
+imprimirStmt    : 'imprimir' '(' args? ')' ';' ;
+comandoDron     : comando direccion? ( '(' args? ')' | args )? ';' ;
+exprStmt        : expr ';' ;
+
+// ----- expresiones (de menor a mayor precedencia) -----
+expr            : oLogico ;
+oLogico         : yLogico ('||' yLogico)* ;
+yLogico         : igualdad ('&amp;&amp;' igualdad)* ;
+igualdad        : comparacion (('==' | '!=') comparacion)* ;
+comparacion     : suma (('&lt;' | '&gt;' | '&lt;=' | '&gt;=') suma)* ;
+suma            : producto (('+' | '-') producto)* ;
+producto        : unario (('*' | '/' | '%') unario)* ;
+unario          : ('!' | '-') unario | primario ;
+primario        : INTEGER
+                | FLOAT
+                | STRING
+                | 'verdadero'
+                | 'falso'
+                | sensor
+                | IDENTIFIER '(' args? ')'        // llamada a función
+                | IDENTIFIER
+                | '(' expr ')'
+                ;
+args            : expr (',' expr)* ;</pre><figcaption>Reglas sintácticas de DroneScript (notación ANTLR/EBNF)</figcaption></figure>
+  <div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1054 476" width="1054" height="476"><style>
+      .edge{fill:none;stroke:#b8aa98;stroke-width:1.3}
+      .node rect{fill:#ffffff;stroke:#c9bba8;stroke-width:1.2}
+      .node text{font:11.5px 'Cascadia Mono','Consolas',monospace;fill:#2b2f36;text-anchor:middle}
+      .node.root rect{fill:#2b2f36;stroke:#2b2f36} .node.root text{fill:#fff;font-weight:600}
+      .node.decl rect{fill:#fff1e6;stroke:#e8590c}
+      .node.stmt rect{fill:#fef6dc;stroke:#d39b0a}
+      .node.expr rect{fill:#eef3f7;stroke:#8aa1b4}
+      .node.lit rect{fill:#f3f0ea;stroke:#c9bba8}
+      .node.drone rect{fill:#e8590c;stroke:#e8590c} .node.drone text{fill:#fff}
+    </style><path d="M311.6,46.0 C332.0,46.0 332.0,14.0 352.3,14.0" class="edge"/><path d="M311.6,46.0 C332.0,46.0 332.0,46.0 352.3,46.0" class="edge"/><path d="M311.6,46.0 C332.0,46.0 332.0,78.0 352.3,78.0" class="edge"/><path d="M444.0,398.0 C611.8,398.0 611.8,366.0 779.5,366.0" class="edge"/><path d="M444.0,398.0 C611.8,398.0 611.8,398.0 779.5,398.0" class="edge"/><path d="M444.0,398.0 C611.8,398.0 611.8,430.0 779.5,430.0" class="edge"/><path d="M423.9,462.0 C601.7,462.0 601.7,462.0 779.5,462.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,110.0 352.3,110.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,142.0 352.3,142.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,174.0 352.3,174.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,206.0 352.3,206.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,238.0 352.3,238.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,270.0 352.3,270.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,302.0 352.3,302.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,334.0 352.3,334.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,398.0 352.3,398.0" class="edge"/><path d="M318.3,286.0 C335.3,286.0 335.3,462.0 352.3,462.0" class="edge"/><path d="M206.0,238.0 C223.0,238.0 223.0,46.0 240.0,46.0" class="edge"/><path d="M206.0,238.0 C223.0,238.0 223.0,286.0 240.0,286.0" class="edge"/><path d="M73.6,238.0 C90.6,238.0 90.6,238.0 107.6,238.0" class="edge"/><g class="node lit"><rect x="352.3" y="2.0" width="165.4" height="24" rx="6"/><text x="435.0" y="18.1">'funcion' tipoRetorno?</text></g><g class="node lit"><rect x="352.3" y="34.0" width="158.7" height="24" rx="6"/><text x="431.7" y="50.1">IDENT '(' params? ')'</text></g><g class="node lit"><rect x="352.3" y="66.0" width="198.9" height="24" rx="6"/><text x="451.8" y="82.1">bloque → '{' sentencia* '}'</text></g><g class="node decl"><rect x="240.0" y="34.0" width="71.6" height="24" rx="6"/><text x="275.8" y="50.1">funcDecl</text></g><g class="node lit"><rect x="352.3" y="98.0" width="259.2" height="24" rx="6"/><text x="481.9" y="114.1">varDecl → tipo IDENT ('=' expr)? ';'</text></g><g class="node lit"><rect x="352.3" y="130.0" width="225.7" height="24" rx="6"/><text x="465.2" y="146.1">asignacion → IDENT '=' expr ';'</text></g><g class="node lit"><rect x="352.3" y="162.0" width="265.9" height="24" rx="6"/><text x="485.2" y="178.1">siStmt → 'si' expr bloque ('sino' …)?</text></g><g class="node lit"><rect x="352.3" y="194.0" width="265.9" height="24" rx="6"/><text x="485.2" y="210.1">mientrasStmt → 'mientras' expr bloque</text></g><g class="node lit"><rect x="352.3" y="226.0" width="306.1" height="24" rx="6"/><text x="505.4" y="242.1">repetirStmt → 'repetir' expr 'veces' bloque</text></g><g class="node lit"><rect x="352.3" y="258.0" width="393.2" height="24" rx="6"/><text x="548.9" y="274.1">paraStmt → 'para' IDENT 'desde' expr 'hasta' expr bloque</text></g><g class="node lit"><rect x="352.3" y="290.0" width="252.5" height="24" rx="6"/><text x="478.6" y="306.1">retornarStmt → 'retornar' expr? ';'</text></g><g class="node lit"><rect x="352.3" y="322.0" width="306.1" height="24" rx="6"/><text x="505.4" y="338.1">imprimirStmt → 'imprimir' '(' args? ')' ';'</text></g><g class="node drone"><rect x="779.5" y="354.0" width="64.9" height="24" rx="6"/><text x="812.0" y="370.1">comando</text></g><g class="node drone"><rect x="779.5" y="386.0" width="85.0" height="24" rx="6"/><text x="822.0" y="402.1">direccion?</text></g><g class="node lit"><rect x="779.5" y="418.0" width="51.5" height="24" rx="6"/><text x="805.2" y="434.1">args?</text></g><g class="node stmt"><rect x="352.3" y="386.0" width="91.7" height="24" rx="6"/><text x="398.2" y="402.1">comandoDron</text></g><g class="node expr"><rect x="779.5" y="450.0" width="272.6" height="24" rx="6"/><text x="915.8" y="466.1">expr → oLogico → … → unario → primario</text></g><g class="node stmt"><rect x="352.3" y="450.0" width="71.6" height="24" rx="6"/><text x="388.1" y="466.1">exprStmt</text></g><g class="node stmt"><rect x="240.0" y="274.0" width="78.3" height="24" rx="6"/><text x="279.1" y="290.1">sentencia</text></g><g class="node decl"><rect x="107.6" y="226.0" width="98.4" height="24" rx="6"/><text x="156.8" y="242.1">declaracion*</text></g><g class="node root"><rect x="2.0" y="226.0" width="71.6" height="24" rx="6"/><text x="37.8" y="242.1">programa</text></g></svg></div>
+  <figcaption>Árbol de producciones: de <code>programa</code> a cada tipo de sentencia (docs/grammar_diagram.png)</figcaption>
+</section>
+
+<section class="chapter">
+  <h3 style="margin-top:0"><span style="font-size:1px;color:#fff">@@s3_4@@</span><span class="n">3.4</span>Construcciones del Lenguaje</h3>
+  <h4>Declaración de función con parámetros, retorno y llamada</h4>
+  <figure class="code drs "><pre><span class="k">funcion</span> <span class="t">decimal</span> area_rectangulo(<span class="t">decimal</span> base, <span class="t">decimal</span> alto) {
+    <span class="k">retornar</span> base * alto;
+}
+
+<span class="t">decimal</span> a = area_rectangulo(<span class="n">4</span>, <span class="n">2.5</span>);   <span class="c">// el entero 4 se promueve a decimal</span>
+<span class="k">imprimir</span>(<span class="s">"area:"</span>, a);</pre><figcaption>Programa válido: declaración y uso de una función tipada</figcaption></figure>
+  <div class="two">
+    <div><h4>Estructuras de control anidadas</h4><figure class="code drs "><pre><span class="t">entero</span> nivel = <span class="n">100</span>;
+<span class="k">mientras</span> nivel &gt;= <span class="n">0</span> {
+    <span class="k">si</span> nivel &gt;= <span class="n">50</span> {
+        <span class="k">imprimir</span>(nivel, <span class="s">"% -&gt; normal"</span>);
+    } <span class="k">sino</span> <span class="k">si</span> nivel &gt;= <span class="n">20</span> {
+        <span class="k">imprimir</span>(nivel, <span class="s">"% -&gt; baja"</span>);
+    } <span class="k">sino</span> {
+        <span class="d">regresar_base</span>;
+    }
+    nivel = nivel - <span class="n">15</span>;
+}</pre><figcaption>Control de flujo: mientras + si / sino si / sino anidados</figcaption></figure></div>
+    <div><h4>Ciclos, comandos y sensores</h4><figure class="code drs "><pre><span class="d">despegar</span> <span class="n">15</span>;
+<span class="k">repetir</span> <span class="n">4</span> <span class="k">veces</span> {    <span class="c">// cuadrado de 20 m</span>
+    <span class="d">avanzar</span> <span class="n">20</span>;
+    <span class="d">rotar</span> <span class="n">90</span>;
+}
+<span class="k">para</span> i <span class="k">desde</span> <span class="n">1</span> <span class="k">hasta</span> <span class="n">3</span> {
+    <span class="d">ir_a</span>(i * <span class="n">5</span>, <span class="n">0</span>);
+    <span class="d">tomar_foto</span>(<span class="s">"punto"</span>);
+}
+<span class="k">mientras</span> !<span class="d">detectar_obstaculo</span> {
+    <span class="d">mover</span> <span class="d">norte</span> <span class="n">2</span>;
+}
+<span class="d">regresar_base</span>;</pre><figcaption>repetir, para y mientras combinados con comandos y sensores</figcaption></figure></div>
+  </div>
+
+  <h3><span style="font-size:1px;color:#fff">@@s3_5@@</span><span class="n">3.5</span>Comandos y Sensores del Dron</h3>
+  <p>Los <strong>comandos</strong> son sentencias; su firma (dirección y argumentos) se define en <code>src/drone.py</code>
+  y la valida el analizador semántico. Los argumentos entre corchetes son opcionales. Los argumentos pueden escribirse con
+  o sin paréntesis: <code>ir_a(3, 4);</code> equivale a <code>ir_a 3, 4;</code>.</p>
+  <table class="compact"><thead><tr><th>Comando</th><th>Argumentos</th><th>Efecto en el dron simulado</th></tr></thead><tbody><tr><td><code>despegar</code></td><td>[decimal]</td><td>Despega (altura opcional, 10 m por defecto)</td></tr><tr><td><code>aterrizar</code></td><td>—</td><td>Aterriza en la posición actual</td></tr><tr><td><code>mover</code></td><td>dirección, decimal</td><td>Mueve N metros en una dirección absoluta</td></tr><tr><td><code>avanzar</code></td><td>decimal</td><td>Avanza N metros según el rumbo</td></tr><tr><td><code>retroceder</code></td><td>decimal</td><td>Retrocede N metros según el rumbo</td></tr><tr><td><code>subir</code></td><td>decimal</td><td>Sube N metros</td></tr><tr><td><code>bajar</code></td><td>decimal</td><td>Baja N metros</td></tr><tr><td><code>rotar</code></td><td>decimal</td><td>Gira N grados (horario)</td></tr><tr><td><code>ir_a</code></td><td>decimal, decimal</td><td>Navega a la coordenada (x, y)</td></tr><tr><td><code>orbitar</code></td><td>decimal</td><td>Orbita con radio N</td></tr><tr><td><code>tomar_foto</code></td><td>[texto]</td><td>Toma una foto (etiqueta opcional)</td></tr><tr><td><code>regresar_base</code></td><td>—</td><td>Vuelve a (0, 0) y aterriza</td></tr><tr><td><code>transmitir</code></td><td>cualquiera</td><td>Envía un dato a la estación</td></tr><tr><td><code>cargar</code></td><td>—</td><td>Recarga la batería (solo en tierra)</td></tr></tbody></table>
+  <p style="font-size:9.4pt">Comandos sin argumentos que solo se registran en la bitácora: <code>emergencia</code>, <code>detener</code>, <code>iniciar_mision</code>, <code>finalizar_mision</code>, <code>pausar_mision</code>, <code>reanudar_mision</code>, <code>acelerar</code>, <code>frenar</code>, <code>mantener_altura</code>, <code>navegar</code>, <code>waypoint</code>, <code>escanear</code>, <code>activar_camara</code>, <code>desactivar_camara</code>, <code>grabar_video</code>, <code>detener_video</code>, <code>zoom</code>, <code>enviar_datos</code>, <code>activar_alarma</code>, <code>desactivar_alarma</code>, <code>evitar_colision</code>, <code>modo_autonomo</code>, <code>patrullar</code>, <code>explorar</code>, <code>mapear</code>.</p>
+  <p>Los <strong>sensores</strong> son expresiones de solo lectura con tipo fijo. Asignarles un valor es un error semántico.</p>
+  <div class="two">
+    <table class="compact"><thead><tr><th>Sensor</th><th>Tipo</th></tr></thead><tbody><tr><td><code>nivel_bateria</code></td><td><code>entero</code></td></tr><tr><td><code>bateria</code></td><td><code>entero</code></td></tr><tr><td><code>energia</code></td><td><code>entero</code></td></tr><tr><td><code>sensor_distancia</code></td><td><code>decimal</code></td></tr><tr><td><code>detectar_obstaculo</code></td><td><code>booleano</code></td></tr><tr><td><code>latitud</code></td><td><code>decimal</code></td></tr></tbody></table>
+    <table class="compact"><thead><tr><th>Sensor</th><th>Tipo</th></tr></thead><tbody><tr><td><code>longitud</code></td><td><code>decimal</code></td></tr><tr><td><code>temperatura</code></td><td><code>decimal</code></td></tr><tr><td><code>sensor_temperatura</code></td><td><code>decimal</code></td></tr><tr><td><code>temperatura_motor</code></td><td><code>decimal</code></td></tr><tr><td><code>viento</code></td><td><code>decimal</code></td></tr><tr><td><code>humedad</code></td><td><code>decimal</code></td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2><span style="font-size:1px;color:#fff">@@s4@@</span><span class="n">4</span>Arquitectura del Compilador</h2>
+  <p>El compilador está organizado como un <strong>pipeline</strong> de cuatro fases secuenciales. Cada fase transforma la
+  representación del programa y reporta sus errores al módulo común <code>ErrorReporter</code>. Si una fase termina con
+  errores, el pipeline se detiene, porque la fase siguiente necesita una entrada válida.</p>
+  <div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 322" width="960" height="322"><style>
+      svg text{font-family:'Segoe UI',Arial,sans-serif;text-anchor:middle}
+      .ar-t{font-size:16px;font-weight:700;letter-spacing:.5px} .ar-s{font-size:10.5px;font-family:'Cascadia Mono',Consolas,monospace}
+      .ar-a{font-size:11px;font-weight:600;font-family:'Cascadia Mono',Consolas,monospace}
+      .ar-tag{font-size:10px;font-weight:700;fill:#fff;letter-spacing:.6px}
+      .ar-t2{font-size:13px;font-weight:600;fill:#7a4b00} .ar-s2{font-size:11px;fill:#6b5a45} .ar-mono{font-family:'Cascadia Mono',Consolas,monospace;fill:#7a2a20}
+    </style><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2b2f36"/></marker></defs><rect x="6.0" y="40" width="132" height="92" rx="10" fill="#fff7ef" stroke="#e8590c" stroke-width="1.6"/><text x="72.0" y="74" class="ar-t" fill="#2b2f36">Archivo .drs</text><text x="72.0" y="94" class="ar-s" fill="#7a5c45">código fuente</text><text x="72.0" y="115" class="ar-a" fill="#7a5c45">texto</text><rect x="171.6" y="40" width="132" height="92" rx="10" fill="#2b2f36" stroke="#2b2f36" stroke-width="1.6"/><text x="237.6" y="74" class="ar-t" fill="#ffffff">LEXER</text><text x="237.6" y="94" class="ar-s" fill="#f4c7a8">lexer.py</text><text x="237.6" y="115" class="ar-a" fill="#ffffff">→ List[Token]</text><rect x="210.6" y="29" width="54" height="20" rx="10" fill="#7c8794"/><text x="237.6" y="43.5" class="ar-tag">2026-1</text><rect x="337.2" y="40" width="132" height="92" rx="10" fill="#2b2f36" stroke="#2b2f36" stroke-width="1.6"/><text x="403.2" y="74" class="ar-t" fill="#ffffff">PARSER</text><text x="403.2" y="94" class="ar-s" fill="#f4c7a8">parser.py</text><text x="403.2" y="115" class="ar-a" fill="#ffffff">→ AST</text><rect x="374.2" y="29" width="58" height="20" rx="10" fill="#e8590c"/><text x="403.2" y="43.5" class="ar-tag">NUEVO</text><rect x="502.79999999999995" y="40" width="132" height="92" rx="10" fill="#2b2f36" stroke="#2b2f36" stroke-width="1.6"/><text x="568.8" y="74" class="ar-t" fill="#ffffff">SEMÁNTICO</text><text x="568.8" y="94" class="ar-s" fill="#f4c7a8">semantic_analyzer.py</text><text x="568.8" y="115" class="ar-a" fill="#ffffff">→ AST anotado</text><rect x="539.8" y="29" width="58" height="20" rx="10" fill="#e8590c"/><text x="568.8" y="43.5" class="ar-tag">NUEVO</text><rect x="668.4" y="40" width="132" height="92" rx="10" fill="#2b2f36" stroke="#2b2f36" stroke-width="1.6"/><text x="734.4" y="74" class="ar-t" fill="#ffffff">INTÉRPRETE</text><text x="734.4" y="94" class="ar-s" fill="#f4c7a8">interpreter.py</text><text x="734.4" y="115" class="ar-a" fill="#ffffff">→ ejecución</text><rect x="705.4" y="29" width="58" height="20" rx="10" fill="#e8590c"/><text x="734.4" y="43.5" class="ar-tag">NUEVO</text><rect x="834.0" y="40" width="132" height="92" rx="10" fill="#fff7ef" stroke="#e8590c" stroke-width="1.6"/><text x="900.0" y="74" class="ar-t" fill="#2b2f36">Salida</text><text x="900.0" y="94" class="ar-s" fill="#7a5c45">programa + dron</text><text x="900.0" y="115" class="ar-a" fill="#7a5c45">texto + bitácora</text><line x1="140.0" y1="86.0" x2="167.6" y2="86.0" stroke="#2b2f36" stroke-width="1.6" marker-end="url(#ar)"/><line x1="305.6" y1="86.0" x2="333.2" y2="86.0" stroke="#2b2f36" stroke-width="1.6" marker-end="url(#ar)"/><line x1="471.2" y1="86.0" x2="498.79999999999995" y2="86.0" stroke="#2b2f36" stroke-width="1.6" marker-end="url(#ar)"/><line x1="636.8" y1="86.0" x2="664.4" y2="86.0" stroke="#2b2f36" stroke-width="1.6" marker-end="url(#ar)"/><line x1="802.4" y1="86.0" x2="830.0" y2="86.0" stroke="#2b2f36" stroke-width="1.6" marker-end="url(#ar)"/><rect x="337.2" y="186" width="463.2" height="46" rx="10" fill="#fef6dc" stroke="#d39b0a" stroke-width="1.4"/><text x="568.8" y="206" class="ar-t2">drone.py — comandos, sensores y firmas de tipos · DroneSimulator</text><text x="568.8" y="223" class="ar-s2">el parser decide comando/sensor · el semántico valida argumentos · el intérprete ejecuta</text><line x1="403.2" y1="132" x2="403.2" y2="186" stroke="#d39b0a" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="568.8" y1="132" x2="568.8" y2="186" stroke="#d39b0a" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="734.4" y1="132" x2="734.4" y2="186" stroke="#d39b0a" stroke-width="1.4" stroke-dasharray="4 3"/><rect x="171.6" y="262" width="628.8" height="50" rx="10" fill="#ffffff" stroke="#c0392b" stroke-width="1.4"/><text x="486.0" y="283" class="ar-t2" fill="#c0392b">errors.py — ErrorReporter (manejo unificado de errores)</text><text x="486.0" y="301" class="ar-s2 ar-mono">[FASE] Línea L, Columna C: mensaje   ·   LEXICO · SINTAXIS · SEMANTICO · EJECUCION</text><line x1="237.6" y1="132" x2="237.6" y2="262" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2 3"/><line x1="421.2" y1="232" x2="421.2" y2="262" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2 3"/><line x1="586.8" y1="232" x2="586.8" y2="262" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2 3"/><line x1="752.4" y1="232" x2="752.4" y2="262" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2 3"/></svg></div>
+  <figcaption>Diagrama de arquitectura: fases, datos intercambiados y módulos compartidos (docs/architecture.png)</figcaption>
+  <table class=""><thead><tr><th>Fase</th><th>Entrada</th><th>Salida</th><th>Responsabilidad</th><th>Módulo</th></tr></thead><tbody><tr><td>Lexer</td><td>Archivo fuente</td><td>Lista de tokens</td><td>Tokenización (completada en 2026-1)</td><td><code>lexer.py</code></td></tr><tr><td>Parser</td><td>Lista de tokens</td><td>AST</td><td>Validar sintaxis, construir el árbol, recuperar errores</td><td><code>parser.py</code>, <code>ast_nodes.py</code></td></tr><tr><td>Análisis semántico</td><td>AST</td><td>AST anotado + tabla de símbolos</td><td>Tipos, alcance, referencias, firmas de comandos</td><td><code>semantic_analyzer.py</code>, <code>symbol_table.py</code></td></tr><tr><td>Ejecución</td><td>AST anotado</td><td>Salida del programa + estado del dron</td><td>Interpretar sentencias y comandos</td><td><code>interpreter.py</code>, <code>drone.py</code></td></tr></tbody></table>
+  <h3>Interfaz entre fases</h3>
+  <p>La función <code>compile_source</code> de <code>main.py</code> encadena las fases: ejecuta el lexer, convierte sus
+  errores al formato común y solo si no hay errores construye el AST; después corre el análisis semántico y, si tampoco hay
+  errores, el intérprete. La usan tanto la línea de comandos como <code>tests/test_runner.py</code>, de modo que las pruebas
+  ejercitan exactamente el mismo pipeline que el usuario. El código fuente completo y la estructura de carpetas están en el
+  repositorio: <span class="mono" style="font-size:8pt;word-break:break-all">github.com/ManuelAlvi25/Programacion-de-sistemas-de-base-ll-Torres-Alvineda-Grupo-M/tree/main/Producto-Integrador</span>.</p>
+</section>
+
+<section class="chapter">
+  <h2><span style="font-size:1px;color:#fff">@@s5@@</span><span class="n">5</span>Implementación</h2>
+  <h3><span style="font-size:1px;color:#fff">@@s5_1@@</span><span class="n">5.1</span>Parser y Construcción del AST</h3>
+  <p><strong>Estrategia:</strong> analizador sintáctico descendente recursivo LL(1). Cada método del parser corresponde a
+  una producción de la gramática y la elección de la regla se hace con el token actual, sin retroceso. El único punto que
+  mira un token adicional es <code>IDENT '='</code>, que distingue una asignación de una expresión.</p>
+  <p>Las expresiones usan un nivel de la gramática por cada nivel de precedencia. Todos los operadores binarios comparten
+  un mismo método auxiliar que construye nodos <code>BinaryOp</code> asociativos a la izquierda:</p>
+  <figure class="code py "><div class="code-file">src/parser.py</div><pre><span class="k">def</span> <span class="f">_binary</span>(self, next_level, operators) -&gt; Expr:
+    node = next_level()
+    <span class="k">while</span> self.current.type == TokenType.OPERATOR <span class="k">and</span> self.current.lexeme <span class="k">in</span> operators:
+        op = self.advance()
+        node = BinaryOp(node, op.lexeme, next_level(), op.line, op.column)
+    <span class="k">return</span> node
+
+<span class="k">def</span> <span class="f">parse_if</span>(self) -&gt; If:
+    <span class="s">"""si_stmt -&gt; 'si' expr bloque ('sino' (si_stmt | bloque))?"""</span>
+    kw = self.advance()
+    cond = self.parse_condition(<span class="s">"si"</span>)
+    then_block = self.parse_block(<span class="s">"del 'si'"</span>)
+    else_branch = <span class="k">None</span>
+    <span class="k">if</span> self.match(<span class="s">"sino"</span>):
+        else_branch = self.parse_if() <span class="k">if</span> self.check(<span class="s">"si"</span>) <span class="k">else</span> self.parse_block(<span class="s">"del 'sino'"</span>)
+    <span class="k">return</span> If(cond, then_block, else_branch, kw.line, kw.column)</pre><figcaption>Precedencia por niveles y la producción del si / sino si / sino</figcaption></figure>
+  <h4>Nodos del AST</h4>
+  <p>Los nodos son <code>dataclasses</code> con línea y columna. Las expresiones heredan de <code>Expr</code>, que agrega el
+  atributo <code>tipo</code> que llena el análisis semántico (AST anotado).</p>
+  <figure class="code py "><div class="code-file">src/ast_nodes.py</div><pre><span class="k">class</span> <span class="f">Expr</span>(ASTNode):
+    <span class="s">"""Base de expresiones. `tipo` lo asigna el analizador semántico."""</span>
+    tipo: Optional[str] = <span class="k">None</span>
+
+<span class="t">@</span>dataclass
+<span class="k">class</span> <span class="f">FuncDecl</span>(ASTNode):
+    name: str
+    params: List[Param]
+    return_type: str          <span class="c"># 'entero' | 'decimal' | 'texto' | 'booleano' | 'vacio'</span>
+    body: Block
+    line: int = <span class="n">0</span>
+    column: int = <span class="n">0</span>
+
+<span class="t">@</span>dataclass
+<span class="k">class</span> <span class="f">DroneCommand</span>(ASTNode):
+    command: str
+    direction: Optional[str]
+    args: List[Expr]
+    line: int = <span class="n">0</span>
+    column: int = <span class="n">0</span>
+
+<span class="t">@</span>dataclass
+<span class="k">class</span> <span class="f">BinaryOp</span>(Expr):
+    left: Expr
+    op: str
+    right: Expr
+    line: int = <span class="n">0</span>
+    column: int = <span class="n">0</span></pre><figcaption>Algunos nodos del AST (20 clases en total)</figcaption></figure>
+  <div class="avoid">
+  <h4>AST de un programa de ejemplo</h4>
+  <figure class="code drs "><pre><span class="k">funcion</span> <span class="t">entero</span> doble(<span class="t">entero</span> n) {
+    <span class="k">retornar</span> n * <span class="n">2</span>;
+}
+<span class="k">si</span> doble(<span class="n">3</span>) &gt; <span class="n">5</span> {
+    <span class="d">mover</span> <span class="d">norte</span> doble(<span class="n">3</span>);
+}</pre></figure>
+  <div class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 310" width="832" height="310"><style>
+      .edge{fill:none;stroke:#b8aa98;stroke-width:1.3}
+      .node rect{fill:#ffffff;stroke:#c9bba8;stroke-width:1.2}
+      .node text{font:11.5px 'Cascadia Mono','Consolas',monospace;fill:#2b2f36;text-anchor:middle}
+      .node.root rect{fill:#2b2f36;stroke:#2b2f36} .node.root text{fill:#fff;font-weight:600}
+      .node.decl rect{fill:#fff1e6;stroke:#e8590c}
+      .node.stmt rect{fill:#fef6dc;stroke:#d39b0a}
+      .node.expr rect{fill:#eef3f7;stroke:#8aa1b4}
+      .node.lit rect{fill:#f3f0ea;stroke:#c9bba8}
+      .node.drone rect{fill:#e8590c;stroke:#e8590c} .node.drone text{fill:#fff}
+    </style><path d="M153.6,252.0 C153.6,267.0 76.5,267.0 76.5,282.0" class="edge"/><path d="M153.6,252.0 C153.6,267.0 234.2,267.0 234.2,282.0" class="edge"/><path d="M153.6,196.0 C153.6,211.0 153.6,211.0 153.6,226.0" class="edge"/><path d="M153.6,140.0 C153.6,155.0 153.6,155.0 153.6,170.0" class="edge"/><path d="M153.6,84.0 C153.6,99.0 153.6,99.0 153.6,114.0" class="edge"/><path d="M398.7,196.0 C398.7,211.0 398.8,211.0 398.8,226.0" class="edge"/><path d="M475.8,140.0 C475.8,155.0 398.7,155.0 398.7,170.0" class="edge"/><path d="M475.8,140.0 C475.8,155.0 563.3,155.0 563.3,170.0" class="edge"/><path d="M738.2,252.0 C738.2,267.0 738.2,267.0 738.2,282.0" class="edge"/><path d="M738.2,196.0 C738.2,211.0 738.2,211.0 738.2,226.0" class="edge"/><path d="M738.2,140.0 C738.2,155.0 738.2,155.0 738.2,170.0" class="edge"/><path d="M573.6,84.0 C573.6,99.0 475.8,99.0 475.8,114.0" class="edge"/><path d="M573.6,84.0 C573.6,99.0 738.2,99.0 738.2,114.0" class="edge"/><path d="M416.0,28.0 C416.0,43.0 153.6,43.0 153.6,58.0" class="edge"/><path d="M416.0,28.0 C416.0,43.0 573.6,43.0 573.6,58.0" class="edge"/><g class="node expr"><rect x="2.0" y="282.0" width="149.1" height="26" rx="6"/><text x="76.5" y="299.1">Variable n : entero</text></g><g class="node lit"><rect x="163.1" y="282.0" width="142.2" height="26" rx="6"/><text x="234.2" y="299.1">Literal 2 : entero</text></g><g class="node expr"><rect x="72.2" y="226.0" width="162.9" height="26" rx="6"/><text x="153.6" y="243.1">BinaryOp '*' : entero</text></g><g class="node stmt"><rect x="123.9" y="170.0" width="59.4" height="26" rx="6"/><text x="153.6" y="187.1">Return</text></g><g class="node decl"><rect x="127.4" y="114.0" width="52.5" height="26" rx="6"/><text x="153.6" y="131.1">Block</text></g><g class="node decl"><rect x="37.7" y="58.0" width="231.9" height="26" rx="6"/><text x="153.6" y="75.1">FuncDecl entero doble(entero n)</text></g><g class="node lit"><rect x="327.6" y="226.0" width="142.2" height="26" rx="6"/><text x="398.8" y="243.1">Literal 3 : entero</text></g><g class="node expr"><rect x="317.3" y="170.0" width="162.9" height="26" rx="6"/><text x="398.7" y="187.1">Call doble() : entero</text></g><g class="node lit"><rect x="492.2" y="170.0" width="142.2" height="26" rx="6"/><text x="563.3" y="187.1">Literal 5 : entero</text></g><g class="node expr"><rect x="387.5" y="114.0" width="176.7" height="26" rx="6"/><text x="475.8" y="131.1">BinaryOp '&gt;' : booleano</text></g><g class="node lit"><rect x="667.1" y="282.0" width="142.2" height="26" rx="6"/><text x="738.2" y="299.1">Literal 3 : entero</text></g><g class="node expr"><rect x="656.8" y="226.0" width="162.9" height="26" rx="6"/><text x="738.2" y="243.1">Call doble() : entero</text></g><g class="node drone"><rect x="646.4" y="170.0" width="183.6" height="26" rx="6"/><text x="738.2" y="187.1">DroneCommand mover norte</text></g><g class="node decl"><rect x="712.0" y="114.0" width="52.5" height="26" rx="6"/><text x="738.2" y="131.1">Block</text></g><g class="node stmt"><rect x="553.6" y="58.0" width="40.0" height="26" rx="6"/><text x="573.6" y="75.1">If</text></g><g class="node root"><rect x="320.8" y="2.0" width="190.5" height="26" rx="6"/><text x="416.0" y="19.1">Program (2 declaraciones)</text></g></svg></div>
+  <figcaption>AST anotado con tipos generado por el parser y el analizador semántico (docs/ast_ejemplo.png)</figcaption>
+  </div>
+  <h4>Manejo de errores del parser</h4>
+  <ul class="list">
+    <li><strong>Paréntesis y llaves no balanceados:</strong> el mensaje indica qué símbolo falta y dónde se abrió.</li>
+    <li><strong>Palabras clave mal ubicadas:</strong> <code>veces;</code>, <code>sino</code> sin <code>si</code>, palabra
+    reservada usada como nombre, funciones anidadas.</li>
+    <li><strong>Falta de separadores</strong> (<code>;</code> y <code>,</code>): el <code>;</code> faltante se señala justo
+    después del último token válido.</li>
+    <li><strong>Recuperación por sincronización:</strong> se descartan tokens hasta <code>;</code>, hasta una palabra que
+    inicia sentencia o hasta <code>}</code>. Si se descarta un <code>{</code> se salta el bloque completo para no generar
+    errores en cascada.</li>
+  </ul>
+
+  <h3><span style="font-size:1px;color:#fff">@@s5_2@@</span><span class="n">5.2</span>Análisis Semántico y Tabla de Símbolos</h3>
+  <p>El analizador recorre el AST con el patrón Visitor en <strong>dos pasadas</strong>. En la primera registra todas las
+  funciones, lo que permite la recursión y llamar a una función declarada más abajo. En la segunda analiza cada sentencia,
+  calcula el tipo de cada expresión y la anota en el nodo.</p>
+  <figure class="code py "><div class="code-file">src/symbol_table.py</div><pre><span class="t">@</span>dataclass
+<span class="k">class</span> <span class="f">Symbol</span>:
+    name: str
+    kind: str                  <span class="c"># 'variable' | 'parametro' | 'funcion'</span>
+    type: str                  <span class="c"># tipo de la variable o tipo de retorno de la función</span>
+    scope: str                 <span class="c"># nombre del alcance donde se declaró</span>
+    level: int                 <span class="c"># 0 = global, 1+ = local</span>
+    line: int
+    column: int
+    params: List[tuple] = field(default_factory=list)   <span class="c"># [(tipo, nombre)] en funciones</span>
+
+<span class="k">def</span> <span class="f">enter_scope</span>(self, name: str) -&gt; <span class="k">None</span>:
+    self.scopes.append({})
+    self.scope_names.append(name)
+
+<span class="k">def</span> <span class="f">declare</span>(self, symbol: Symbol) -&gt; Optional[Symbol]:
+    <span class="s">"""Declara en el alcance actual. Devuelve el símbolo previo si ya existía ahí."""</span>
+    previous = self.scopes[-<span class="n">1</span>].get(symbol.name)
+    <span class="k">if</span> previous <span class="k">is</span> <span class="k">not</span> <span class="k">None</span>:
+        <span class="k">return</span> previous
+    self.scopes[-<span class="n">1</span>][symbol.name] = symbol
+    self.history.append(symbol)
+    <span class="k">return</span> <span class="k">None</span>
+
+<span class="k">def</span> <span class="f">lookup</span>(self, name: str) -&gt; Optional[Symbol]:
+    <span class="k">for</span> scope <span class="k">in</span> reversed(self.scopes):
+        <span class="k">if</span> name <span class="k">in</span> scope:
+            <span class="k">return</span> scope[name]
+    <span class="k">return</span> <span class="k">None</span></pre><figcaption>Tabla de símbolos con una pila de alcances</figcaption></figure>
+  <h4>Validaciones semánticas implementadas</h4>
+  <table class="compact"><thead><tr><th>Validación</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td>Variable no declarada</td><td><code>entero x = y + 5;</code></td><td><span class="err">✖</span> Variable 'y' no declarada</td></tr><tr><td>Redeclaración en el mismo alcance</td><td><code>entero x = 2;</code> (x ya existe)</td><td><span class="err">✖</span> La variable 'x' ya fue declarada en este alcance</td></tr><tr><td>Uso fuera de alcance</td><td><code>imprimir(i);</code> tras el <code>para</code></td><td><span class="err">✖</span> Variable 'i' no declarada</td></tr><tr><td>Función inexistente</td><td><code>dividir(4, 2)</code></td><td><span class="err">✖</span> Función 'dividir' no declarada</td></tr><tr><td>Número de argumentos</td><td><code>multiplicar(10)</code></td><td><span class="err">✖</span> espera 2 argumento(s), se recibieron 1</td></tr><tr><td>Tipo de argumento</td><td><code>area(falso)</code></td><td><span class="err">✖</span> El argumento 'lado' de 'area' debe ser decimal</td></tr><tr><td>Asignación a función</td><td><code>multiplicar = 3;</code></td><td><span class="err">✖</span> No se puede asignar un valor a la función</td></tr><tr><td>Asignación a sensor</td><td><code>nivel_bateria = 100;</code></td><td><span class="err">✖</span> es de solo lectura</td></tr><tr><td>Operación entre tipos</td><td><code>"Halcon" + 5</code></td><td><span class="err">✖</span> no se puede sumar texto y entero</td></tr><tr><td>Tipo de retorno</td><td><code>retornar "alta";</code> en función entero</td><td><span class="err">✖</span> Tipo de retorno incorrecto</td></tr><tr><td>Retorno en todos los caminos</td><td><code>si</code> sin <code>sino</code></td><td><span class="err">✖</span> debe retornar decimal en todos los caminos</td></tr><tr><td>Condición no booleana</td><td><code>si nivel_bateria { … }</code></td><td><span class="err">✖</span> La condición de 'si' debe ser booleano</td></tr><tr><td>Retornar fuera de función</td><td><code>retornar 1;</code> global</td><td><span class="err">✖</span> solo puede usarse dentro de una función</td></tr><tr><td>Función vacio en expresión</td><td><code>entero s = saludar();</code></td><td><span class="err">✖</span> no retorna un valor</td></tr><tr><td>Comandos del dron</td><td><code>mover 10;</code> · <code>avanzar "diez";</code></td><td><span class="err">✖</span> necesita una dirección · debe ser decimal</td></tr></tbody></table>
+  <p>Para verificar que una función con tipo de retorno siempre retorne, se analiza el flujo de su cuerpo: un bloque
+  retorna si alguna de sus sentencias retorna, y un <code>si</code> retorna solo si sus dos ramas lo hacen.</p>
+
+  <h3><span style="font-size:1px;color:#fff">@@s5_3@@</span><span class="n">5.3</span>Intérprete</h3>
+  <p><strong>Intérprete directo:</strong> recorre el AST anotado con el patrón Visitor, ejecuta cada nodo en memoria y
+  usa entornos encadenados. Cada llamada a función crea un entorno cuyo padre es el global (alcance léxico) y cada bloque
+  crea un entorno hijo. <code>retornar</code> se implementa con una excepción interna que transporta el valor.</p>
+  <figure class="code py "><div class="code-file">src/interpreter.py</div><pre><span class="k">def</span> <span class="f">eval_Call</span>(self, node: ast.Call, env: Environment):
+    fn = self.functions[node.name]
+    args = [self.eval(a, env) <span class="k">for</span> a <span class="k">in</span> node.args]
+    self.depth += <span class="n">1</span>
+    <span class="k">if</span> self.depth &gt; MAX_CALL_DEPTH:
+        self.depth = <span class="n">0</span>
+        <span class="k">raise</span> RuntimeErrorDS(node, <span class="s">f"Desbordamiento de pila: más de {MAX_CALL_DEPTH} llamadas anidadas a funciones"</span>)
+    call_env = Environment(self.globals)      <span class="c"># alcance léxico: la función ve las globales</span>
+    <span class="k">for</span> p, value <span class="k">in</span> zip(fn.params, args):
+        call_env.define(p.name, p.param_type, value)
+    <span class="k">try</span>:
+        self.exec_block(fn.body.statements, call_env)
+        result = <span class="k">None</span>
+    <span class="k">except</span> ReturnSignal <span class="k">as</span> r:
+        result = r.value
+    <span class="k">finally</span>:
+        self.depth = max(self.depth - <span class="n">1</span>, <span class="n">0</span>)
+    <span class="k">return</span> coerce(fn.return_type, result) <span class="k">if</span> result <span class="k">is</span> <span class="k">not</span> <span class="k">None</span> <span class="k">else</span> <span class="k">None</span></pre><figcaption>Llamada a función: argumentos por valor, entorno local y límite de recursión</figcaption></figure>
+  <p>Los comandos del dron se delegan a <code>DroneSimulator</code>, que mantiene la posición (x = este, y = norte), la
+  altura, el rumbo y la batería (0.25 % por metro recorrido). El simulador es <strong>determinista</strong>: la distancia
+  al obstáculo se calcula respecto a una pared simulada en y = 40 m, así las salidas son repetibles y se pueden verificar
+  en las pruebas.</p>
+
+  <h3><span style="font-size:1px;color:#fff">@@s5_4@@</span><span class="n">5.4</span>Manejo Unificado de Errores</h3>
+  <figure class="code py "><div class="code-file">src/errors.py</div><pre><span class="t">@</span>dataclass
+<span class="k">class</span> <span class="f">CompilerError</span>:
+    phase: str
+    line: int
+    column: int
+    message: str
+
+    <span class="k">def</span> <span class="f">__str__</span>(self) -&gt; str:
+        <span class="k">return</span> <span class="s">f"[{self.phase}] Línea {self.line}, Columna {self.column}: {self.message}"</span>
+
+<span class="k">def</span> <span class="f">report</span>(self, phase: str, line: int, column: int, message: str) -&gt; <span class="k">None</span>:
+    self.errors.append(CompilerError(phase, line, column, message))
+
+<span class="k">def</span> <span class="f">format</span>(self, with_context: bool = <span class="k">True</span>) -&gt; str:
+    <span class="s">"""Texto de todos los errores, con la línea de código y un indicador '^'."""</span>
+    out = []
+    <span class="k">for</span> e <span class="k">in</span> self.errors:
+        out.append(str(e))
+        <span class="k">if</span> with_context <span class="k">and</span> <span class="n">1</span> &lt;= e.line &lt;= len(self._lines):
+            code = self._lines[e.line - <span class="n">1</span>].replace(<span class="s">"\t"</span>, <span class="s">" "</span>)
+            out.append(<span class="s">f"    {e.line:&gt;3} | {code}"</span>)
+            out.append(<span class="s">f"        | {' ' * max(e.column - 1, 0)}^"</span>)
+    <span class="k">return</span> <span class="s">"\n"</span>.join(out)</pre><figcaption>Sistema unificado de reporte de errores para todas las fases</figcaption></figure>
+  <table class=""><thead><tr><th>Fase</th><th>Errores que detecta</th><th>Comportamiento</th></tr></thead><tbody><tr><td><code>LEXICO</code></td><td>Símbolo desconocido, cadena o comentario sin cerrar, escape inválido</td><td>Acumula todos y continúa</td></tr><tr><td><code>SINTAXIS</code></td><td>Paréntesis/llaves sin balancear, falta de ';', palabra clave mal ubicada</td><td>Recupera por sincronización</td></tr><tr><td><code>SEMANTICO</code></td><td>Tipos, no declarados, redeclaración, argumentos, retornos, comandos</td><td>Acumula todos; evita cascadas</td></tr><tr><td><code>EJECUCION</code></td><td>División por cero, mover sin despegar, batería agotada, recursión infinita</td><td>Detiene la ejecución</td></tr></tbody></table>
+</section>
+
+<section class="chapter">
+  <h2><span style="font-size:1px;color:#fff">@@s6@@</span><span class="n">6</span>Demostración Funcional</h2>
+  <h3><span style="font-size:1px;color:#fff">@@s6_1@@</span><span class="n">6.1</span>Ejecución con Programa Válido Completo</h3>
+  <p><strong>Entrada:</strong> <code>tests/valid/mision_completa.drs</code>. El programa cubre los requisitos de la
+  especificación para un fuente válido complejo:</p>
+  <div class="checks">
+    <div>Funciones con parámetros y retorno</div><div>Variables locales y globales</div>
+    <div>Control de flujo anidado</div><div>Expresiones aritméticas y comparativas</div>
+  </div>
+  <figure class="code drs  long"><div class="code-file">tests/valid/mision_completa.drs</div><pre><span class="c">// mision_completa.drs - Programa complejo de demostración</span>
+<span class="c">// Funciones con parámetros y retorno, variables globales y locales,</span>
+<span class="c">// control de flujo anidado, expresiones aritméticas/comparativas y sensores.</span>
+
+<span class="t">entero</span> fotos_tomadas = <span class="n">0</span>;          <span class="c">// globales</span>
+<span class="t">decimal</span> distancia_total = <span class="n">0.0</span>;
+
+<span class="k">funcion</span> <span class="t">decimal</span> perimetro(<span class="t">decimal</span> lado, <span class="t">entero</span> lados) {
+    <span class="k">retornar</span> lado * lados;
+}
+
+<span class="k">funcion</span> <span class="t">booleano</span> bateria_suficiente(<span class="t">entero</span> minimo) {
+    <span class="k">retornar</span> <span class="d">nivel_bateria</span> &gt;= minimo;
+}
+
+<span class="k">funcion</span> <span class="t">vacio</span> patrullar_cuadrado(<span class="t">decimal</span> lado) {
+    <span class="k">repetir</span> <span class="n">4</span> <span class="k">veces</span> {
+        <span class="d">avanzar</span> lado;
+        <span class="d">rotar</span> <span class="n">90</span>;
+        distancia_total = distancia_total + lado;
+    }
+}
+
+<span class="k">funcion</span> <span class="t">vacio</span> fotografiar_zona(<span class="t">entero</span> cantidad) {
+    <span class="k">para</span> i <span class="k">desde</span> <span class="n">1</span> <span class="k">hasta</span> cantidad {
+        <span class="k">si</span> i % <span class="n">2</span> == <span class="n">0</span> {
+            <span class="d">tomar_foto</span>(<span class="s">"zona par"</span>);
+        } <span class="k">sino</span> {
+            <span class="d">tomar_foto</span>;
+        }
+        fotos_tomadas = fotos_tomadas + <span class="n">1</span>;
+    }
+}
+
+<span class="d">iniciar_mision</span>(<span class="s">"Patrulla Norte"</span>);
+<span class="d">despegar</span> <span class="n">15</span>;
+<span class="k">imprimir</span>(<span class="s">"Perimetro planeado:"</span>, perimetro(<span class="n">20.0</span>, <span class="n">4</span>), <span class="s">"m"</span>);
+
+<span class="t">entero</span> vuelta = <span class="n">1</span>;
+<span class="k">mientras</span> vuelta &lt;= <span class="n">2</span> &amp;&amp; bateria_suficiente(<span class="n">30</span>) {
+    <span class="k">imprimir</span>(<span class="s">"Vuelta"</span>, vuelta, <span class="s">"- bateria:"</span>, <span class="d">nivel_bateria</span>, <span class="s">"%"</span>);
+    patrullar_cuadrado(<span class="n">20.0</span>);
+    <span class="k">si</span> vuelta == <span class="n">2</span> {
+        fotografiar_zona(<span class="n">3</span>);
+    }
+    vuelta = vuelta + <span class="n">1</span>;
+}
+
+<span class="c">// aproximación al obstáculo del norte (pared simulada en y = 40 m)</span>
+<span class="d">mover</span> <span class="d">norte</span> <span class="n">30</span>;
+<span class="k">mientras</span> !<span class="d">detectar_obstaculo</span> {
+    <span class="d">mover</span> <span class="d">norte</span> <span class="n">2</span>;
+}
+<span class="k">imprimir</span>(<span class="s">"Obstaculo a"</span>, <span class="d">sensor_distancia</span>, <span class="s">"m"</span>);
+<span class="d">transmitir</span> <span class="s">"fin de patrulla"</span>;
+<span class="d">regresar_base</span>;
+<span class="d">finalizar_mision</span>;
+<span class="k">imprimir</span>(<span class="s">"Fotos:"</span>, fotos_tomadas, <span class="s">"| distancia patrullada:"</span>, distancia_total, <span class="s">"m"</span>);</pre><figcaption>Misión de patrullaje con funciones, globales, ciclos anidados y sensores</figcaption></figure>
+  <p><strong>Ejecución del pipeline completo:</strong></p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python src/main.py tests/valid/mision_completa.drs</code></div><pre>
+=== ANÁLISIS LÉXICO ===
+Tokens generados: 223
+
+=== ANÁLISIS SINTÁCTICO ===
+AST construido: Program con 18 declaraciones
+
+=== ANÁLISIS SEMÁNTICO ===
+Tabla de símbolos:
+Nombre                                 Categoría  Tipo      Alcance             Línea
+-------------------------------------  ---------  --------  ------------------  -----
+perimetro(decimal lado, entero lados)  funcion    decimal   global              8
+bateria_suficiente(entero minimo)      funcion    booleano  global              12
+patrullar_cuadrado(decimal lado)       funcion    vacio     global              16
+fotografiar_zona(entero cantidad)      funcion    vacio     global              24
+fotos_tomadas                          variable   entero    global              5
+distancia_total                        variable   decimal   global              6
+lado                                   parametro  decimal   perimetro           8
+lados                                  parametro  entero    perimetro           8
+minimo                                 parametro  entero    bateria_suficiente  12
+lado                                   parametro  decimal   patrullar_cuadrado  16
+cantidad                               parametro  entero    fotografiar_zona    24
+i                                      variable   entero    fotografiar_zona    25
+vuelta                                 variable   entero    global              39
+Verificación de tipos y alcance: OK
+
+=== EJECUCIÓN ===
+[DRON] iniciar_mision Patrulla Norte | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=100%
+[DRON] despegar 15            | pos=(0.0, 0.0) alt=15.0m rumbo=0° bat=96%
+Perimetro planeado: 80.0 m
+Vuelta 1 - bateria: 96 %
+[DRON] avanzar 20.0           | pos=(0.0, 20.0) alt=15.0m rumbo=0° bat=91%
+[DRON] rotar 90               | pos=(0.0, 20.0) alt=15.0m rumbo=90° bat=91%
+[DRON] avanzar 20.0           | pos=(20.0, 20.0) alt=15.0m rumbo=90° bat=86%
+[DRON] rotar 90               | pos=(20.0, 20.0) alt=15.0m rumbo=180° bat=86%
+[DRON] avanzar 20.0           | pos=(20.0, 0.0) alt=15.0m rumbo=180° bat=81%
+[DRON] rotar 90               | pos=(20.0, 0.0) alt=15.0m rumbo=270° bat=81%
+[DRON] avanzar 20.0           | pos=(0.0, 0.0) alt=15.0m rumbo=270° bat=76%
+[DRON] rotar 90               | pos=(0.0, 0.0) alt=15.0m rumbo=0° bat=76%
+Vuelta 2 - bateria: 76 %
+[DRON] avanzar 20.0           | pos=(0.0, 20.0) alt=15.0m rumbo=0° bat=71%
+[DRON] rotar 90               | pos=(0.0, 20.0) alt=15.0m rumbo=90° bat=71%
+[DRON] avanzar 20.0           | pos=(20.0, 20.0) alt=15.0m rumbo=90° bat=66%
+[DRON] rotar 90               | pos=(20.0, 20.0) alt=15.0m rumbo=180° bat=66%
+[DRON] avanzar 20.0           | pos=(20.0, 0.0) alt=15.0m rumbo=180° bat=61%
+[DRON] rotar 90               | pos=(20.0, 0.0) alt=15.0m rumbo=270° bat=61%
+[DRON] avanzar 20.0           | pos=(0.0, 0.0) alt=15.0m rumbo=270° bat=56%
+[DRON] rotar 90               | pos=(0.0, 0.0) alt=15.0m rumbo=0° bat=56%
+[DRON] foto #1 en (0.0, 0.0)
+[DRON] foto #2 'zona par' en (0.0, 0.0)
+[DRON] foto #3 en (0.0, 0.0)
+[DRON] mover norte 30         | pos=(0.0, 30.0) alt=15.0m rumbo=0° bat=48%
+[DRON] mover norte 2          | pos=(0.0, 32.0) alt=15.0m rumbo=0° bat=48%
+[DRON] mover norte 2          | pos=(0.0, 34.0) alt=15.0m rumbo=0° bat=47%
+[DRON] mover norte 2          | pos=(0.0, 36.0) alt=15.0m rumbo=0° bat=47%
+Obstaculo a 4.0 m
+[DRON] transmitiendo -&gt; fin de patrulla
+[DRON] regresar_base          | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=38%
+[DRON] finalizar_mision       | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=38%
+Fotos: 3 | distancia patrullada: 160.0 m
+
+Programa terminado correctamente. Código de salida: 0</pre><figcaption>Salida real del pipeline: tabla de símbolos, verificación y ejecución de la misión</figcaption></figure>
+  <div class="callout ok">Las dos vueltas del cuadrado regresan al origen (rumbo 0° tras 4 giros de 90°), las fotos se toman en la segunda vuelta, el dron se detiene a 4 m del obstáculo (y = 36) y vuelve a la base con 38 % de batería: 160 m patrullados y 3 fotos, exactamente lo que indica el programa.</div>
+
+  <h3><span style="font-size:1px;color:#fff">@@s6_2@@</span><span class="n">6.2</span>Errores Sintácticos Detectados</h3>
+  <p><strong>Entrada:</strong> <code>tests/invalid/syntax_errors.drs</code>, con paréntesis no balanceados, falta de punto
+  y coma y palabras clave mal ubicadas. Gracias a la recuperación por sincronización se reportan
+  <strong>todos</strong> los errores en una sola compilación. Cada error muestra la línea del archivo y un <code>^</code>
+  en la columna exacta, por lo que la salida incluye el código fuente que lo provoca.</p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/syntax_errors.drs</code></div><pre>
+=== ANÁLISIS LÉXICO ===
+Tokens generados: 51
+
+=== ANÁLISIS SINTÁCTICO ===
+Errores de sintaxis detectados.
+
+[SINTAXIS] Línea 11, Columna 41: Se esperaba ')' para cerrar los parámetros de 'sumar', se encontró '{'
+     11 | funcion entero sumar(entero a, entero b {     // paréntesis no balanceado
+        |                                         ^
+[SINTAXIS] Línea 15, Columna 18: Falta ';' al final de la declaración de 'total'
+     15 | entero total = 10                  // falta punto y coma
+        |                  ^
+[SINTAXIS] Línea 16, Columna 26: Se esperaba ')' para cerrar el paréntesis abierto en la línea 16, columna 16, se encontró ';'
+     16 | entero doble = (total * 2;         // paréntesis sin cerrar
+        |                          ^
+[SINTAXIS] Línea 17, Columna 8: 'si' es palabra reservada y no puede usarse como nombre de variable
+     17 | entero si = 3;                     // palabra clave usada como nombre
+        |        ^
+[SINTAXIS] Línea 18, Columna 1: Palabra clave 'veces' mal ubicada: no puede iniciar una sentencia
+     18 | veces;                             // palabra clave mal ubicada
+        | ^
+[SINTAXIS] Línea 19, Columna 1: 'sino' sin un 'si' previo
+     19 | sino { aterrizar; }                // 'sino' sin 'si'
+        | ^
+[SINTAXIS] Línea 22, Columna 23: Falta '}' para cerrar el bloque del 'mientras' abierto en la línea 21
+     22 |     total = total - 1;
+        |                       ^
+
+Compilación fallida con 7 errores.</pre></figure>
+
+  <h3><span style="font-size:1px;color:#fff">@@s6_3@@</span><span class="n">6.3</span>Errores Semánticos</h3>
+  <p><strong>Entrada:</strong> <code>tests/invalid/semantic_errors.drs</code>: variable no declarada, función llamada con
+  número incorrecto de argumentos, asignación a una función, redeclaración, función inexistente y errores propios del
+  dominio (asignar a un sensor, comando sin dirección).</p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/semantic_errors.drs --quiet</code></div><pre>
+[SEMANTICO] Línea 21, Columna 12: Variable 'y' no declarada
+     21 | entero x = y + 5;                  // 'y' no declarada
+        |            ^
+[SEMANTICO] Línea 22, Columna 12: La función 'multiplicar' espera 2 argumento(s), se recibieron 1
+     22 | entero r = multiplicar(10);        // faltan argumentos
+        |            ^
+[SEMANTICO] Línea 23, Columna 1: No se puede asignar un valor a la función 'multiplicar'
+     23 | multiplicar = 3;                   // asignación a función
+        | ^
+[SEMANTICO] Línea 24, Columna 8: La variable 'x' ya fue declarada en este alcance (línea 21)
+     24 | entero x = 2;                      // redeclaración en el mismo alcance
+        |        ^
+[SEMANTICO] Línea 25, Columna 12: Función 'dividir' no declarada
+     25 | entero z = dividir(4, 2);          // función inexistente
+        |            ^
+[SEMANTICO] Línea 26, Columna 1: No se puede asignar al sensor 'nivel_bateria': es de solo lectura
+     26 | nivel_bateria = 100;               // los sensores son de solo lectura
+        | ^
+[SEMANTICO] Línea 27, Columna 1: 'retornar' solo puede usarse dentro de una función
+     27 | retornar 1;                        // retornar fuera de una función
+        | ^
+[SEMANTICO] Línea 28, Columna 1: El comando 'mover' necesita una dirección (norte, sur, este, oeste, noreste, noroeste, sureste, suroeste, arriba, abajo, izquierda, derecha)
+     28 | mover 10;                          // falta la dirección
+        | ^
+[SEMANTICO] Línea 29, Columna 12: La función 'saludar' es vacio: no retorna un valor para usar en una expresión
+     29 | entero s = saludar();              // una función vacio no da valor
+        |            ^
+
+Compilación fallida con 9 errores.</pre></figure>
+  <p><strong>Entrada:</strong> <code>tests/invalid/undefined_variables.drs</code>: identificadores no declarados y uso
+  fuera de su alcance (variable de bloque, variable del ciclo <code>para</code> y parámetro de función).</p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/undefined_variables.drs --quiet</code></div><pre>
+[SEMANTICO] Línea 11, Columna 24: Variable 'altura_actual' no declarada
+     11 |     imprimir("altura", altura_actual);   // nunca se declaró
+        |                        ^
+[SEMANTICO] Línea 17, Columna 10: Variable 'local' no declarada
+     17 | imprimir(local);                         // 'local' solo existe dentro del bloque
+        |          ^
+[SEMANTICO] Línea 22, Columna 10: Variable 'i' no declarada
+     22 | imprimir(i);                             // 'i' solo existe dentro del ciclo
+        |          ^
+[SEMANTICO] Línea 24, Columna 12: Variable 'contador' no declarada
+     24 | contador = contador + 1;                 // uso y asignación sin declarar
+        |            ^
+[SEMANTICO] Línea 24, Columna 1: Variable 'contador' no declarada (declárela con un tipo, p. ej. 'entero contador = ...;')
+     24 | contador = contador + 1;                 // uso y asignación sin declarar
+        | ^
+[SEMANTICO] Línea 29, Columna 10: Variable 'param' no declarada
+     29 | imprimir(param);                         // el parámetro no es visible afuera
+        |          ^
+
+Compilación fallida con 6 errores.</pre></figure>
+
+  <h3><span style="font-size:1px;color:#fff">@@s6_4@@</span><span class="n">6.4</span>Errores de Tipo</h3>
+  <p><strong>Entrada:</strong> <code>tests/invalid/type_errors.drs</code>: operación inválida entre tipos
+  (<code>texto + entero</code>), retorno de tipo incorrecto, inicialización con un tipo incompatible, condición no booleana,
+  función que no retorna en todos los caminos y argumentos de tipo incorrecto.</p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/type_errors.drs --quiet</code></div><pre>
+[SEMANTICO] Línea 13, Columna 27: Operación inválida: no se puede sumar texto y entero
+     13 | entero resultado = nombre + 5;              // texto + entero
+        |                           ^
+[SEMANTICO] Línea 16, Columna 14: Tipo de retorno incorrecto: 'altura_segura' debe retornar entero, se encontró texto
+     16 |     retornar "alta";                        // retorna texto en vez de entero
+        |              ^
+[SEMANTICO] Línea 19, Columna 12: No se puede inicializar 'n' (entero) con un valor decimal
+     19 | entero n = 3.5;                             // decimal no cabe en entero
+        |            ^
+[SEMANTICO] Línea 20, Columna 4: La condición de 'si' debe ser booleano, se encontró entero
+     20 | si nivel_bateria {                          // la condición no es booleana
+        |    ^
+[SEMANTICO] Línea 23, Columna 24: El operador '&amp;&amp;' requiere booleanos, se encontró booleano y entero
+     23 | booleano b = verdadero &amp;&amp; 1;
+        |                        ^
+[SEMANTICO] Línea 25, Columna 1: La función 'mitad' debe retornar decimal en todos los caminos
+     25 | funcion decimal mitad(decimal v) {          // falta retorno cuando v &lt;= 0
+        | ^
+[SEMANTICO] Línea 31, Columna 9: Argumento de 'avanzar' debe ser decimal, se encontró texto
+     31 | avanzar "diez";                             // argumento de comando con tipo incorrecto
+        |         ^
+[SEMANTICO] Línea 36, Columna 18: El argumento 'lado' de 'area' debe ser decimal, se encontró booleano
+     36 | decimal a = area(falso);
+        |                  ^
+
+Compilación fallida con 8 errores.</pre></figure>
+
+  <h3><span style="font-size:1px;color:#fff">@@s6_5@@</span><span class="n">6.5</span>Errores en Tiempo de Ejecución</h3>
+  <p>Un programa semánticamente correcto todavía puede fallar al ejecutarse. El intérprete detiene la ejecución y reporta
+  la fase <code>EJECUCION</code> con la línea y columna del nodo que falló.</p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/runtime_errors.drs</code></div><pre>
+=== ANÁLISIS LÉXICO ===
+Tokens generados: 51
+
+=== ANÁLISIS SINTÁCTICO ===
+AST construido: Program con 5 declaraciones
+
+=== ANÁLISIS SEMÁNTICO ===
+Tabla de símbolos:
+Nombre                            Categoría  Tipo    Alcance   Línea
+--------------------------------  ---------  ------  --------  -----
+promedio(entero total, entero n)  funcion    entero  global    5
+total                             parametro  entero  promedio  5
+n                                 parametro  entero  promedio  5
+vuelos                            variable   entero  global    10
+Verificación de tipos y alcance: OK
+
+=== EJECUCIÓN ===
+promedio de 10 vuelos: 5
+
+[EJECUCION] Línea 6, Columna 20: División por cero
+      6 |     retornar total / n;
+        |                    ^
+
+Ejecución detenida con 1 error.</pre><figcaption>División por cero: la salida previa al error sí se produce</figcaption></figure>
+  <figure class="term"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/drone_errors.drs --quiet</code></div><pre>[DRON] despegar               | pos=(0.0, 0.0) alt=10.0m rumbo=0° bat=97%
+[DRON] mover norte 10         | pos=(0.0, 10.0) alt=10.0m rumbo=0° bat=95%
+[DRON] aterrizar              | pos=(0.0, 10.0) alt=0.0m rumbo=0° bat=95%
+en tierra, bateria: 95
+
+[EJECUCION] Línea 9, Columna 1: El dron debe despegar antes de 'mover'
+      9 | mover este 5;                // el dron ya aterrizó
+        | ^
+
+Ejecución detenida con 1 error.</pre><figcaption>Error del dominio: mover con el dron en tierra</figcaption></figure>
+  <figure class="term"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/recursion_errors.drs --quiet</code></div><pre>
+[EJECUCION] Línea 6, Columna 14: Desbordamiento de pila: más de 200 llamadas anidadas a funciones
+      6 |     retornar cuenta(n + 1);       // nunca termina
+        |              ^
+
+Ejecución detenida con 1 error.</pre><figcaption>Recursión sin caso base</figcaption></figure>
+  <figure class="term"><div class="term-cmd">Comando: <code>python src/main.py tests/invalid/mixed_errors.drs --quiet</code></div><pre>
+[LEXICO] Línea 8, Columna 7: Símbolo desconocido '#'
+      8 | mover #norte 10;
+        |       ^
+[LEXICO] Línea 9, Columna 10: String no cerrado (newline encontrado)
+      9 | nombre = "Mexico;
+        |          ^
+[LEXICO] Línea 10, Columna 1: Comentario de bloque no cerrado
+     10 | /* comentario sin cerrar
+        | ^
+
+Compilación fallida con 3 errores.</pre><figcaption>Los errores léxicos del semestre anterior ahora usan el mismo formato unificado</figcaption></figure>
+
+  <h3><span style="font-size:1px;color:#fff">@@s6_6@@</span><span class="n">6.6</span>Salida Generada y Suite de Pruebas</h3>
+  <h4>Funciones, alcance y ejemplos</h4>
+  <div class="two">
+    <figure class="term"><div class="term-cmd">Comando: <code>python src/main.py tests/valid/funciones.drs --quiet</code></div><pre>area: 10.0
+escalar(3): 6.0
+escala global sigue en 1.5
+maximo: 12
+Hola, Halcon
+Hola, Halcon
+suma 1..100 = 5050
+llamadas registradas: 2</pre><figcaption>La local 'escala' oculta a la global sin modificarla</figcaption></figure>
+    <figure class="term"><div class="term-cmd">Comando: <code>python src/main.py examples/primos.drs --quiet</code></div><pre>primo: 2
+primo: 3
+primo: 5
+primo: 7
+primo: 11
+primo: 13
+primo: 17
+primo: 19
+primo: 23
+primo: 29
+primo: 31
+primo: 37
+primo: 41
+primo: 43
+primo: 47
+Total de primos menores que 50: 15</pre><figcaption>examples/primos.drs</figcaption></figure>
+  </div>
+  <h4>Suite de pruebas automáticas</h4>
+  <p><code>tests/test_runner.py</code> ejecuta todos los programas. Los válidos deben producir exactamente la salida de su
+  archivo <code>.expected</code>. Los inválidos declaran en su encabezado la fase y los errores esperados
+  (<code>// ESPERA: SEMANTICO</code>), y se verifica la fase, la cantidad y el orden de los mensajes.</p>
+  <figure class="term long"><div class="term-cmd">Comando: <code>python tests/test_runner.py</code></div><pre>
+Programas válidos
+------------------------------------------------------------------------
+  [PASA] tests/valid/cadenas.drs                  salida verificada (6 líneas)
+  [PASA] tests/valid/ciclos.drs                   salida verificada (13 líneas)
+  [PASA] tests/valid/complex.drs                  salida verificada (14 líneas)
+  [PASA] tests/valid/condicionales.drs            salida verificada (8 líneas)
+  [PASA] tests/valid/factorial.drs                salida verificada (9 líneas)
+  [PASA] tests/valid/fibonacci.drs                salida verificada (3 líneas)
+  [PASA] tests/valid/funciones.drs                salida verificada (8 líneas)
+  [PASA] tests/valid/mision_completa.drs          salida verificada (33 líneas)
+  [PASA] tests/valid/movement.drs                 salida verificada (11 líneas)
+  [PASA] tests/valid/simple.drs                   salida verificada (2 líneas)
+
+Ejemplos
+------------------------------------------------------------------------
+  [PASA] examples/busqueda_cuadricula.drs         ejecutó sin errores (17 líneas)
+  [PASA] examples/hola_dron.drs                   ejecutó sin errores (3 líneas)
+  [PASA] examples/primos.drs                      ejecutó sin errores (16 líneas)
+
+Programas con errores
+------------------------------------------------------------------------
+  [PASA] tests/invalid/broken_comments.drs        1 error(es) LEXICO detectados como se esperaba
+  [PASA] tests/invalid/broken_strings.drs         2 error(es) LEXICO detectados como se esperaba
+  [PASA] tests/invalid/drone_errors.drs           1 error(es) EJECUCION detectados como se esperaba
+  [PASA] tests/invalid/mixed_errors.drs           3 error(es) LEXICO detectados como se esperaba
+  [PASA] tests/invalid/recursion_errors.drs       1 error(es) EJECUCION detectados como se esperaba
+  [PASA] tests/invalid/runtime_errors.drs         1 error(es) EJECUCION detectados como se esperaba
+  [PASA] tests/invalid/semantic_errors.drs        9 error(es) SEMANTICO detectados como se esperaba
+  [PASA] tests/invalid/syntax_errors.drs          7 error(es) SINTAXIS detectados como se esperaba
+  [PASA] tests/invalid/type_errors.drs            8 error(es) SEMANTICO detectados como se esperaba
+  [PASA] tests/invalid/undefined_variables.drs    6 error(es) SEMANTICO detectados como se esperaba
+  [PASA] tests/invalid/unknown_chars.drs          3 error(es) LEXICO detectados como se esperaba
+
+Solo léxico
+------------------------------------------------------------------------
+  [PASA] tests/lexer/all_keywords.drs             262 tokens sin errores
+
+========================================================================
+Resultado: 25/25 pruebas pasaron</pre><figcaption>25 de 25 pruebas aprobadas</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h2><span style="font-size:1px;color:#fff">@@s7@@</span><span class="n">7</span>Conclusiones</h2>
+  <div class="member-c"><div class="avatar">MT</div><div><div class="who">Torres Alvineda Manuel de Jesús</div><div class="role">Parser, AST e integración</div>
+  <p>Implementar el parser me hizo entender cómo la gramática se traduce casi directamente a código: cada producción es un
+  método y la precedencia de los operadores aparece sola al encadenar un nivel por operador. El reto más grande fue la
+  recuperación de errores: sincronizar demasiado pronto producía errores en cascada y sincronizar tarde ocultaba errores
+  reales. Saltar bloques completos y seguir usando una palabra reservada como nombre permitió reportar un error por cada
+  problema real. Integrar las fases con un único <code>compile_source</code> también simplificó las pruebas.</p></div></div>
+  <div class="member-c"><div class="avatar">GT</div><div><div class="who">Turrubiates Mejía Gilberto</div><div class="role">Análisis semántico y tabla de símbolos</div>
+  <p>La tabla de símbolos con una pila de alcances hizo visible por qué una variable deja de existir al salir de un bloque y
+  cómo una local puede ocultar a una global. Lo más interesante fue el sistema de tipos: decidir qué conversiones son
+  implícitas (solo entero a decimal) y evitar los errores en cascada con un tipo "desconocido". Comprobar que una función
+  retorna en todos los caminos me mostró que el análisis semántico también razona sobre el flujo del programa.</p></div></div>
+  <div class="member-c"><div class="avatar">AV</div><div><div class="who">Vega Anguiano Alexa Fernanda</div><div class="role">Intérprete, simulador y pruebas</div>
+  <p>Escribir el intérprete fue la culminación del trabajo: ver una misión DroneScript ejecutarse sobre el dron simulado,
+  con posición, rumbo y batería, conectó todo lo anterior. Hacer el simulador determinista fue clave para poder verificar la
+  salida exacta con archivos <code>.expected</code>. Las pruebas con errores en cada fase obligaron a que los mensajes fueran
+  claros y a que cada error apuntara a la línea y columna correctas.</p></div></div>
+  <h3>Trabajo Futuro</h3>
+  <ul class="list">
+    <li>Arreglos y estructuras (los delimitadores <code>[ ]</code> ya se reconocen en el lexer) para listas de waypoints.</li>
+    <li>Manejadores de eventos (<code>al_detectar</code>, <code>al_bateria_baja</code>), ya reservados en el lexer, como
+    bloques que el intérprete dispare según el estado del dron.</li>
+    <li>Generación de código hacia un SDK de drones real o a Python, reutilizando el AST anotado.</li>
+    <li>Optimizaciones sobre el AST: plegado de constantes y eliminación de código inalcanzable.</li>
+    <li>Sugerencias de corrección en los mensajes de error (p. ej. nombres parecidos a una variable no declarada).</li>
+  </ul>
+
+  <h2 style="margin-top:28px"><span style="font-size:1px;color:#fff">@@s8@@</span><span class="n">8</span>Referencias</h2>
+  <div class="refs">
+    <p>[1] Aho, A. V., Lam, M. S., Sethi, R. y Ullman, J. D. (2007). <em>Compilers: Principles, Techniques, and Tools</em> (2ª ed.). Pearson Addison-Wesley.</p>
+    <p>[2] Nystrom, R. (2021). <em>Crafting Interpreters</em>. Genever Benning. https://craftinginterpreters.com</p>
+    <p>[3] Parr, T. (2013). <em>The Definitive ANTLR 4 Reference</em>. Pragmatic Bookshelf.</p>
+    <p>[4] Appel, A. W. (2002). <em>Modern Compiler Implementation in Java</em> (2ª ed.). Cambridge University Press.</p>
+    <p>[5] Python Software Foundation. (2024). <em>dataclasses — Data Classes</em>. https://docs.python.org/3/library/dataclasses.html</p>
+    <p>[6] Python Software Foundation. (2024). <em>ast — Abstract Syntax Trees</em>. https://docs.python.org/3/library/ast.html</p>
+  </div>
+  <div class="endnote">Documento generado como entrega final del Proyecto Integrador Semestral.<br>
+  Universidad Autónoma de Tamaulipas · Facultad de Ingeniería Tampico · Programación de Sistemas de Base 2 · 2026-2</div>
+</section>
+</body></html>

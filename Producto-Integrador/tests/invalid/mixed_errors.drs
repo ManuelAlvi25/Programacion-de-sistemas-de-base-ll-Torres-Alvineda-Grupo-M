@@ -1,0 +1,13 @@
+// Archivo con múltiples errores
+// ESPERA: LEXICO
+// - Símbolo desconocido '#'
+// - String no cerrado
+// - Comentario de bloque no cerrado
+
+despegar;
+mover #norte 10;
+nombre = "Mexico;
+/* comentario sin cerrar
+rotar @90;
+mensaje = 'invalid string;
+aterrizar$;

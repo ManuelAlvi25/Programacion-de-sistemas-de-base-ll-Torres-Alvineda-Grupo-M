@@ -1,0 +1,9 @@
+// recursion_errors.drs - Error de ejecución: recursión sin caso base
+// ESPERA: EJECUCION
+// - Desbordamiento de pila
+
+funcion entero cuenta(entero n) {
+    retornar cuenta(n + 1);       // nunca termina
+}
+
+imprimir(cuenta(0));

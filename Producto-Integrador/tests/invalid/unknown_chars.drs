@@ -1,0 +1,10 @@
+// Archivo con caracteres desconocidos
+// ESPERA: LEXICO
+// - Símbolo desconocido '#'
+// - Símbolo desconocido '@'
+// - Símbolo desconocido '$'
+
+despegar;
+mover norte 10#;
+rotar @90;
+aterrizar$;

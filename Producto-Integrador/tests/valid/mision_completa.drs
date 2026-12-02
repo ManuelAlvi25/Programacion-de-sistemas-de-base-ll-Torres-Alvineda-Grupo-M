@@ -1,0 +1,58 @@
+// mision_completa.drs - Programa complejo de demostración
+// Funciones con parámetros y retorno, variables globales y locales,
+// control de flujo anidado, expresiones aritméticas/comparativas y sensores.
+
+entero fotos_tomadas = 0;          // globales
+decimal distancia_total = 0.0;
+
+funcion decimal perimetro(decimal lado, entero lados) {
+    retornar lado * lados;
+}
+
+funcion booleano bateria_suficiente(entero minimo) {
+    retornar nivel_bateria >= minimo;
+}
+
+funcion vacio patrullar_cuadrado(decimal lado) {
+    repetir 4 veces {
+        avanzar lado;
+        rotar 90;
+        distancia_total = distancia_total + lado;
+    }
+}
+
+funcion vacio fotografiar_zona(entero cantidad) {
+    para i desde 1 hasta cantidad {
+        si i % 2 == 0 {
+            tomar_foto("zona par");
+        } sino {
+            tomar_foto;
+        }
+        fotos_tomadas = fotos_tomadas + 1;
+    }
+}
+
+iniciar_mision("Patrulla Norte");
+despegar 15;
+imprimir("Perimetro planeado:", perimetro(20.0, 4), "m");
+
+entero vuelta = 1;
+mientras vuelta <= 2 && bateria_suficiente(30) {
+    imprimir("Vuelta", vuelta, "- bateria:", nivel_bateria, "%");
+    patrullar_cuadrado(20.0);
+    si vuelta == 2 {
+        fotografiar_zona(3);
+    }
+    vuelta = vuelta + 1;
+}
+
+// aproximación al obstáculo del norte (pared simulada en y = 40 m)
+mover norte 30;
+mientras !detectar_obstaculo {
+    mover norte 2;
+}
+imprimir("Obstaculo a", sensor_distancia, "m");
+transmitir "fin de patrulla";
+regresar_base;
+finalizar_mision;
+imprimir("Fotos:", fotos_tomadas, "| distancia patrullada:", distancia_total, "m");

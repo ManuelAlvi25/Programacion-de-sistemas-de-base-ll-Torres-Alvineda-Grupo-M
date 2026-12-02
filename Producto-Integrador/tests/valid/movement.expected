@@ -1,0 +1,11 @@
+[DRON] despegar               | pos=(0.0, 0.0) alt=10.0m rumbo=0° bat=97%
+[DRON] mover norte 10         | pos=(0.0, 10.0) alt=10.0m rumbo=0° bat=95%
+[DRON] rotar 90               | pos=(0.0, 10.0) alt=10.0m rumbo=90° bat=95%
+[DRON] subir 50               | pos=(0.0, 10.0) alt=60.0m rumbo=90° bat=82%
+[DRON] bajar 25               | pos=(0.0, 10.0) alt=35.0m rumbo=90° bat=76%
+[DRON] avanzar 10             | pos=(10.0, 10.0) alt=35.0m rumbo=90° bat=73%
+[DRON] retroceder 5           | pos=(5.0, 10.0) alt=35.0m rumbo=90° bat=72%
+[DRON] acelerar 100           | pos=(5.0, 10.0) alt=35.0m rumbo=90° bat=72%
+[DRON] frenar                 | pos=(5.0, 10.0) alt=35.0m rumbo=90° bat=72%
+posicion: 5.0 10.0 bateria: 72
+[DRON] aterrizar              | pos=(5.0, 10.0) alt=0.0m rumbo=90° bat=72%

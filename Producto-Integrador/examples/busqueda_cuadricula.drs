@@ -1,0 +1,29 @@
+// busqueda_cuadricula.drs - Barrido en zigzag de una cuadrícula de 3 x 4 celdas
+// (equivalente "matricial": la celda (fila, columna) se visita con ciclos anidados)
+decimal tamano_celda = 5.0;
+entero filas = 3;
+entero columnas = 4;
+entero celdas_revisadas = 0;
+
+funcion entero indice(entero fila, entero col, entero ancho) {
+    retornar fila * ancho + col;            // posición lineal de la celda
+}
+
+despegar 12;
+para fila desde 0 hasta filas - 1 {
+    para col desde 0 hasta columnas - 1 {
+        // en filas pares se avanza al este y en impares al oeste (zigzag)
+        entero c = col;
+        si fila % 2 == 1 {
+            c = columnas - 1 - col;
+        }
+        ir_a(c * tamano_celda, fila * tamano_celda);
+        celdas_revisadas = celdas_revisadas + 1;
+        si indice(fila, c, columnas) == 6 {
+            tomar_foto("celda objetivo");
+        }
+    }
+}
+imprimir("Celdas revisadas:", celdas_revisadas, "de", filas * columnas);
+imprimir("Bateria restante:", nivel_bateria, "%");
+regresar_base;

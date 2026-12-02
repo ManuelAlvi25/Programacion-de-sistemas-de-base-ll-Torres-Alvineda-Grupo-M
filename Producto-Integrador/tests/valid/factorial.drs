@@ -1,0 +1,15 @@
+// factorial.drs - Recursión con una función tipada
+funcion entero factorial(entero n) {
+    si n <= 1 {
+        retornar 1;
+    } sino {
+        retornar n * factorial(n - 1);
+    }
+}
+
+entero resultado = factorial(5);
+imprimir("5! =", resultado);
+
+para i desde 0 hasta 7 {
+    imprimir("factorial", i, "=", factorial(i));
+}

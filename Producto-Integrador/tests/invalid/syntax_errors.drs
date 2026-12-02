@@ -1,0 +1,22 @@
+// syntax_errors.drs - Errores sintácticos (el parser se recupera y sigue)
+// ESPERA: SINTAXIS
+// - Se esperaba ')' para cerrar los parámetros de 'sumar'
+// - Falta ';' al final de la declaración de 'total'
+// - Se esperaba ')' para cerrar el paréntesis abierto
+// - 'si' es palabra reservada y no puede usarse como nombre de variable
+// - Palabra clave 'veces' mal ubicada
+// - 'sino' sin un 'si' previo
+// - Falta '}' para cerrar el bloque del 'mientras'
+
+funcion entero sumar(entero a, entero b {     // paréntesis no balanceado
+    retornar a + b;
+}
+
+entero total = 10                  // falta punto y coma
+entero doble = (total * 2;         // paréntesis sin cerrar
+entero si = 3;                     // palabra clave usada como nombre
+veces;                             // palabra clave mal ubicada
+sino { aterrizar; }                // 'sino' sin 'si'
+
+mientras total > 0 {
+    total = total - 1;

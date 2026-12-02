@@ -1,0 +1,33 @@
+[DRON] iniciar_mision Patrulla Norte | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=100%
+[DRON] despegar 15            | pos=(0.0, 0.0) alt=15.0m rumbo=0° bat=96%
+Perimetro planeado: 80.0 m
+Vuelta 1 - bateria: 96 %
+[DRON] avanzar 20.0           | pos=(0.0, 20.0) alt=15.0m rumbo=0° bat=91%
+[DRON] rotar 90               | pos=(0.0, 20.0) alt=15.0m rumbo=90° bat=91%
+[DRON] avanzar 20.0           | pos=(20.0, 20.0) alt=15.0m rumbo=90° bat=86%
+[DRON] rotar 90               | pos=(20.0, 20.0) alt=15.0m rumbo=180° bat=86%
+[DRON] avanzar 20.0           | pos=(20.0, 0.0) alt=15.0m rumbo=180° bat=81%
+[DRON] rotar 90               | pos=(20.0, 0.0) alt=15.0m rumbo=270° bat=81%
+[DRON] avanzar 20.0           | pos=(0.0, 0.0) alt=15.0m rumbo=270° bat=76%
+[DRON] rotar 90               | pos=(0.0, 0.0) alt=15.0m rumbo=0° bat=76%
+Vuelta 2 - bateria: 76 %
+[DRON] avanzar 20.0           | pos=(0.0, 20.0) alt=15.0m rumbo=0° bat=71%
+[DRON] rotar 90               | pos=(0.0, 20.0) alt=15.0m rumbo=90° bat=71%
+[DRON] avanzar 20.0           | pos=(20.0, 20.0) alt=15.0m rumbo=90° bat=66%
+[DRON] rotar 90               | pos=(20.0, 20.0) alt=15.0m rumbo=180° bat=66%
+[DRON] avanzar 20.0           | pos=(20.0, 0.0) alt=15.0m rumbo=180° bat=61%
+[DRON] rotar 90               | pos=(20.0, 0.0) alt=15.0m rumbo=270° bat=61%
+[DRON] avanzar 20.0           | pos=(0.0, 0.0) alt=15.0m rumbo=270° bat=56%
+[DRON] rotar 90               | pos=(0.0, 0.0) alt=15.0m rumbo=0° bat=56%
+[DRON] foto #1 en (0.0, 0.0)
+[DRON] foto #2 'zona par' en (0.0, 0.0)
+[DRON] foto #3 en (0.0, 0.0)
+[DRON] mover norte 30         | pos=(0.0, 30.0) alt=15.0m rumbo=0° bat=48%
+[DRON] mover norte 2          | pos=(0.0, 32.0) alt=15.0m rumbo=0° bat=48%
+[DRON] mover norte 2          | pos=(0.0, 34.0) alt=15.0m rumbo=0° bat=47%
+[DRON] mover norte 2          | pos=(0.0, 36.0) alt=15.0m rumbo=0° bat=47%
+Obstaculo a 4.0 m
+[DRON] transmitiendo -> fin de patrulla
+[DRON] regresar_base          | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=38%
+[DRON] finalizar_mision       | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=38%
+Fotos: 3 | distancia patrullada: 160.0 m

@@ -1,0 +1,47 @@
+// funciones.drs - Parámetros, retorno, variables globales/locales y ocultamiento
+entero llamadas = 0;            // global
+decimal escala = 1.5;           // global
+
+funcion decimal area_rectangulo(decimal base, decimal alto) {
+    llamadas = llamadas + 1;    // modifica la global
+    retornar base * alto;
+}
+
+funcion decimal escalar(decimal valor) {
+    decimal escala = 2.0;       // local: oculta a la global
+    llamadas = llamadas + 1;
+    retornar valor * escala;
+}
+
+funcion entero maximo(entero a, entero b) {
+    si a > b {
+        retornar a;
+    }
+    retornar b;
+}
+
+funcion vacio saludar(texto nombre, entero veces_saludo) {
+    repetir veces_saludo veces {
+        imprimir("Hola,", nombre);
+    }
+}
+
+// una función puede llamar a otra declarada más abajo
+funcion entero suma_hasta(entero n) {
+    retornar acumular(n, 0);
+}
+
+funcion entero acumular(entero n, entero total) {
+    si n == 0 {
+        retornar total;
+    }
+    retornar acumular(n - 1, total + n);
+}
+
+imprimir("area:", area_rectangulo(4, 2.5));      // entero se promueve a decimal
+imprimir("escalar(3):", escalar(3.0));
+imprimir("escala global sigue en", escala);
+imprimir("maximo:", maximo(7, maximo(3, 12)));
+saludar("Halcon", 2);
+imprimir("suma 1..100 =", suma_hasta(100));
+imprimir("llamadas registradas:", llamadas);

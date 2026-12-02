@@ -1,0 +1,12 @@
+// runtime_errors.drs - Error en tiempo de ejecución: división por cero
+// ESPERA: EJECUCION
+// - División por cero
+
+funcion entero promedio(entero total, entero n) {
+    retornar total / n;
+}
+
+imprimir("promedio de 10 vuelos:", promedio(50, 10));
+entero vuelos = 0;
+imprimir("promedio sin vuelos:", promedio(50, vuelos));   // n = 0
+imprimir("esta línea no se ejecuta");

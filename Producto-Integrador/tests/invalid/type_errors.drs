@@ -1,0 +1,36 @@
+// type_errors.drs - Errores de tipo
+// ESPERA: SEMANTICO
+// - Operación inválida: no se puede sumar texto y entero
+// - Tipo de retorno incorrecto: 'altura_segura' debe retornar entero, se encontró texto
+// - No se puede inicializar 'n' (entero) con un valor decimal
+// - La condición de 'si' debe ser booleano, se encontró entero
+// - El operador '&&' requiere booleanos, se encontró booleano y entero
+// - La función 'mitad' debe retornar decimal en todos los caminos
+// - Argumento de 'avanzar' debe ser decimal, se encontró texto
+// - El argumento 'lado' de 'area' debe ser decimal, se encontró booleano
+
+texto nombre = "Halcon";
+entero resultado = nombre + 5;              // texto + entero
+
+funcion entero altura_segura() {
+    retornar "alta";                        // retorna texto en vez de entero
+}
+
+entero n = 3.5;                             // decimal no cabe en entero
+si nivel_bateria {                          // la condición no es booleana
+    aterrizar;
+}
+booleano b = verdadero && 1;
+
+funcion decimal mitad(decimal v) {          // falta retorno cuando v <= 0
+    si v > 0 {
+        retornar v / 2;
+    }
+}
+
+avanzar "diez";                             // argumento de comando con tipo incorrecto
+
+funcion decimal area(decimal lado) {
+    retornar lado * lado;
+}
+decimal a = area(falso);

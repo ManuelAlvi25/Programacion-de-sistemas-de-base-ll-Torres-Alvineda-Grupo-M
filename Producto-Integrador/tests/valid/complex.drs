@@ -1,0 +1,29 @@
+// complex.drs - Navegación GPS con variables, condicionales y ciclos
+/*
+  Versión actualizada del ejemplo del semestre anterior,
+  ahora con la sintaxis completa de la fase 2.
+*/
+iniciar_mision("Entrega");
+decimal destino_x = 12.5;
+decimal destino_y = 30.0;
+texto nombre_destino = "Bodega 3";
+decimal velocidad = 3.5;
+
+despegar 20;
+si nivel_bateria > 50 {
+    ir_a(destino_x, destino_y);
+    activar_camara;
+    tomar_foto(nombre_destino);
+} sino {
+    regresar_base;
+}
+
+entero rondas = 0;
+mientras nivel_bateria > 70 && rondas < 3 {
+    patrullar;
+    orbitar 5;
+    rondas = rondas + 1;
+}
+imprimir("rondas de patrulla:", rondas, "velocidad:", velocidad);
+regresar_base;
+finalizar_mision;

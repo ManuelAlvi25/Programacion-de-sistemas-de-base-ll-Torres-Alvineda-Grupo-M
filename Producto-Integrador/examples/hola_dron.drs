@@ -1,0 +1,4 @@
+// hola_dron.drs - El programa más pequeño: despegar, saludar y aterrizar
+despegar;
+imprimir("Hola desde", latitud, longitud, "a", nivel_bateria, "% de bateria");
+aterrizar;

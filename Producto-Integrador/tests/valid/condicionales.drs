@@ -1,0 +1,34 @@
+// condicionales.drs - si / sino si / sino anidados dentro de un ciclo
+funcion texto estado_bateria(entero nivel) {
+    si nivel >= 80 {
+        retornar "completa";
+    } sino si nivel >= 50 {
+        retornar "media";
+    } sino si nivel >= 20 {
+        retornar "baja";
+    } sino {
+        retornar "critica";
+    }
+}
+
+funcion booleano es_par(entero n) {
+    retornar n % 2 == 0;
+}
+
+entero nivel = 100;
+mientras nivel >= 0 {
+    texto e = estado_bateria(nivel);
+    si e == "critica" || e == "baja" {
+        si es_par(nivel / 10) {
+            imprimir(nivel, "% ->", e, "(revisar)");
+        } sino {
+            imprimir(nivel, "% ->", e, "(volver a base)");
+        }
+    } sino {
+        imprimir(nivel, "% ->", e);
+    }
+    nivel = nivel - 15;
+}
+
+booleano listo = !(nivel > 0) && verdadero;
+imprimir("nivel final:", nivel, "listo:", listo);

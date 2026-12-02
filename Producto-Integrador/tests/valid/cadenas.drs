@@ -1,0 +1,24 @@
+// cadenas.drs - Texto, concatenación, secuencias de escape y comparación
+texto nombre = "Halcon";
+texto modelo = "DX-7";
+texto etiqueta = nombre + " " + modelo;
+
+funcion texto repetir_texto(texto t, entero n) {
+    texto r = "";
+    para i desde 1 hasta n {
+        r = r + t;
+    }
+    retornar r;
+}
+
+funcion texto saludo(texto quien) {
+    retornar "Hola, " + quien + "!";
+}
+
+imprimir("Dron:", etiqueta);
+imprimir(saludo(nombre));
+imprimir(repetir_texto("=-", 10));
+imprimir("Comillas: \"DroneScript\"\tTab y barra \\");
+imprimir("mismo modelo:", modelo == "DX-7", "| distinto:", nombre != "Aguila");
+booleano vacio_inicial = "" == "";
+imprimir("texto vacio es igual a texto vacio:", vacio_inicial);

@@ -1,0 +1,10 @@
+// Archivo con comentarios no cerrados
+// ESPERA: LEXICO
+// - Comentario de bloque no cerrado
+
+despgarcia;
+
+/* Comentario que nunca se cierra
+si;
+entonces;
+mientras;

@@ -1,0 +1,12 @@
+// movement.drs - Comandos de movimiento sobre el dron simulado
+despegar;
+mover norte 10;
+rotar 90;
+subir 50;
+bajar 25;
+avanzar 10;
+retroceder 5;
+acelerar 100;
+frenar;
+imprimir("posicion:", longitud, latitud, "bateria:", nivel_bateria);
+aterrizar;

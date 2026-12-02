@@ -1,0 +1,10 @@
+// Archivo con strings no cerrados
+// ESPERA: LEXICO
+// - String no cerrado
+// - String no cerrado
+
+despegar;
+nombre = "New York;
+activar_camara;
+mensaje = "Error en string;
+aterrizar;

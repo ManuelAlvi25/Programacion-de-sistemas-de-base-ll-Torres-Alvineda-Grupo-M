@@ -1,0 +1,30 @@
+// ciclos.drs - repetir, para (ascendente y descendente), mientras y anidamiento
+repetir 3 veces {
+    imprimir("despegue de prueba");
+}
+
+para i desde 5 hasta 1 {      // ciclo descendente
+    imprimir("cuenta regresiva:", i);
+}
+
+// tabla de multiplicar 1..3 con ciclos anidados
+entero suma_tabla = 0;
+para fila desde 1 hasta 3 {
+    imprimir(fila, ":", fila * 1, fila * 2, fila * 3);
+    para col desde 1 hasta 3 {
+        suma_tabla = suma_tabla + fila * col;
+    }
+}
+imprimir("suma de la tabla:", suma_tabla);
+
+entero n = 27;
+entero pasos = 0;
+mientras n != 1 {           // conjetura de Collatz
+    si n % 2 == 0 {
+        n = n / 2;
+    } sino {
+        n = 3 * n + 1;
+    }
+    pasos = pasos + 1;
+}
+imprimir("Collatz(27) llega a 1 en", pasos, "pasos");

@@ -1,0 +1,23 @@
+// primos.drs - Números primos menores que 50 con una función booleana
+funcion booleano es_primo(entero n) {
+    si n < 2 {
+        retornar falso;
+    }
+    entero d = 2;
+    mientras d * d <= n {
+        si n % d == 0 {
+            retornar falso;
+        }
+        d = d + 1;
+    }
+    retornar verdadero;
+}
+
+entero cantidad = 0;
+para n desde 1 hasta 50 {
+    si es_primo(n) {
+        imprimir("primo:", n);
+        cantidad = cantidad + 1;
+    }
+}
+imprimir("Total de primos menores que 50:", cantidad);

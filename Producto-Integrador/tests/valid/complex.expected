@@ -1,0 +1,14 @@
+[DRON] iniciar_mision Entrega | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=100%
+[DRON] despegar 20            | pos=(0.0, 0.0) alt=20.0m rumbo=0° bat=95%
+[DRON] ir_a 12.5, 30.0        | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=86%
+[DRON] activar_camara         | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=86%
+[DRON] foto #1 'Bodega 3' en (12.5, 30.0)
+[DRON] patrullar              | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=86%
+[DRON] orbitar 5              | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=79%
+[DRON] patrullar              | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=79%
+[DRON] orbitar 5              | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=71%
+[DRON] patrullar              | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=71%
+[DRON] orbitar 5              | pos=(12.5, 30.0) alt=20.0m rumbo=0° bat=63%
+rondas de patrulla: 3 velocidad: 3.5
+[DRON] regresar_base          | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=55%
+[DRON] finalizar_mision       | pos=(0.0, 0.0) alt=0.0m rumbo=0° bat=55%

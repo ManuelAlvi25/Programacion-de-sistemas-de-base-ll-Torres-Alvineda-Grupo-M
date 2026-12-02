@@ -1,0 +1,29 @@
+// fibonacci.drs - Versión recursiva e iterativa de Fibonacci
+funcion entero fib(entero n) {
+    si n <= 1 {
+        retornar n;
+    }
+    retornar fib(n - 1) + fib(n - 2);
+}
+
+funcion entero fib_iterativo(entero n) {
+    entero a = 0;
+    entero b = 1;
+    repetir n veces {
+        entero siguiente = a + b;
+        a = b;
+        b = siguiente;
+    }
+    retornar a;
+}
+
+imprimir("fib(10) recursivo =", fib(10));
+imprimir("fib(30) iterativo =", fib_iterativo(30));
+
+// comprobación: ambas versiones deben coincidir
+para k desde 0 hasta 15 {
+    si fib(k) != fib_iterativo(k) {
+        imprimir("diferencia en", k);
+    }
+}
+imprimir("primeros 10:", fib(0), fib(1), fib(2), fib(3), fib(4), fib(5), fib(6), fib(7), fib(8), fib(9));

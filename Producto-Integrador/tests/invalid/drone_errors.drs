@@ -1,0 +1,9 @@
+// drone_errors.drs - Error de ejecución del dominio: mover sin despegar
+// ESPERA: EJECUCION
+// - El dron debe despegar antes de 'mover'
+
+despegar;
+mover norte 10;
+aterrizar;
+imprimir("en tierra, bateria:", nivel_bateria);
+mover este 5;                // el dron ya aterrizó

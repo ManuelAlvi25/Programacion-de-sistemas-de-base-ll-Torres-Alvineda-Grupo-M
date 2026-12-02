@@ -1,0 +1,29 @@
+// undefined_variables.drs - Identificadores no declarados y fuera de alcance
+// ESPERA: SEMANTICO
+// - Variable 'altura_actual' no declarada
+// - Variable 'local' no declarada
+// - Variable 'i' no declarada
+// - Variable 'contador' no declarada
+// - Variable 'contador' no declarada (declárela con un tipo
+// - Variable 'param' no declarada
+
+funcion vacio reporte() {
+    imprimir("altura", altura_actual);   // nunca se declaró
+}
+
+si verdadero {
+    entero local = 5;
+}
+imprimir(local);                         // 'local' solo existe dentro del bloque
+
+para i desde 1 hasta 3 {
+    imprimir(i);
+}
+imprimir(i);                             // 'i' solo existe dentro del ciclo
+
+contador = contador + 1;                 // uso y asignación sin declarar
+
+funcion entero doble(entero param) {
+    retornar param * 2;
+}
+imprimir(param);                         // el parámetro no es visible afuera

@@ -1,0 +1,3 @@
+fib(10) recursivo = 55
+fib(30) iterativo = 832040
+primeros 10: 0 1 1 2 3 5 8 13 21 34
